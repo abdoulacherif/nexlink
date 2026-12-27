@@ -133,6 +133,7 @@ body{padding-bottom:74px;}
 </div>
 <div class="toast" id="toast"></div>
 <script>
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // ---- Plus aucune clé Supabase ici : tout passe par /api/* ----
 
 function escapeHtml(s){
@@ -265,7 +266,7 @@ ${tiers.map((t,i)=>`<span class="tier-chip">${i+1}${i===0?'er':'e'}: ${t.toLocal
 <div class="explain">Tu paies ${(c.entry_price||0).toLocaleString('fr-FR')} FCFA et reçois immédiatement ${c.credits_reward||0} crédits.
 ${c.promo_instructions ? `<br><br><strong>Pour participer au tirage</strong>, tu dois en plus : ${escapeHtml(c.promo_instructions)} Un admin doit valider ta publication avant le tirage.` : ''}
 </div>
-<button class="btn-primary" onclick='participate(${JSON.stringify(c).replace(/'/g,"&apos;")})'>Participer — ${(c.entry_price||0).toLocaleString('fr-FR')} FCFA</button>
+<button class="btn-primary" data-campaign="${esc(c.id)}">Participer — ${(c.entry_price||0).toLocaleString('fr-FR')} FCFA</button>
 </div>
 `;}).join('');
 }catch(e){
@@ -273,12 +274,31 @@ grid.innerHTML = '<div class="empty-camp">Impossible de charger la cagnotte pour
 }
 }
 
-async function participate(campaign){
-if(!CURRENT_USER){
-showToast('Connecte-toi pour participer');
-setTimeout(()=> window.location.href = 'connexion', 1300);
-return;
+async function participate(campaignId){
+  if(!CURRENT_USER){
+    showToast('Connecte-toi pour participer');
+    setTimeout(()=> window.location.href = 'connexion.html', 1300);
+    return;
+  }
+  showToast('Redirection vers le paiement…');
+  const resp = await fetch('/api/create-checkout', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    credentials: 'include',
+    body: JSON.stringify({ kind: 'cagnotte', campaignId })
+  });
+  const data = await resp.json();
+  if(!resp.ok || !data.payment_url){
+    showToast('Erreur : ' + (data.error || 'paiement impossible'));
+    return;
+  }
+  window.location.href = data.payment_url;
 }
+
+document.getElementById('campaignGrid').addEventListener('click', (e)=>{
+  const b = e.target.closest('[data-campaign]');
+  if(b) participate(b.dataset.campaign);
+});
 try{
 showToast('Redirection vers le paiement…');
 const resp = await fetch('/api/create-checkout', {
