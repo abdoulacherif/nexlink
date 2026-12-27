@@ -3,482 +3,514 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mail — Kontak</title>
+<title>Campagnes mail — Kontak</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500&family=Sora:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{
---bg:#FFFFFF;
---bg-soft:#F3FBF5;
---ink:#0E2A1B;
---green:#25D366;
---green-dark:#128C4A;
---orange:#FF8A3D;
---gold:#E8A33D;
---line:rgba(14,42,27,0.10);
---muted:rgba(14,42,27,0.55);
---err:#D9534F;
-}
+:root{--bg-soft:#F3FBF5;--ink:#0E2A1B;--green:#25D366;--green-dark:#128C4A;--orange:#FF8A3D;--gold:#E8A33D;--line:rgba(14,42,27,.10);--muted:rgba(14,42,27,.58);--err:#D9534F;}
 *{box-sizing:border-box;}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:'Sora',sans-serif;-webkit-font-smoothing:antialiased;}
+body{margin:0;background:#F7FAF8;color:var(--ink);font-family:'Sora',sans-serif;-webkit-font-smoothing:antialiased;padding-bottom:74px;}
 h1,h2,h3{font-family:'Fraunces',serif;font-weight:600;margin:0;}
-a{color:inherit;}
-.btn-fill{background:var(--green);color:#fff;border:none;padding:10px 18px;border-radius:100px;font-weight:700;font-size:14px;cursor:pointer;font-family:'Sora',sans-serif;text-decoration:none;display:inline-block;}
-.logo{font-family:'Fraunces',serif;font-style:italic;font-size:22px;letter-spacing:0.3px;text-decoration:none;color:var(--ink);}
+a{color:inherit;text-decoration:none;}
+.ic{display:inline-flex;width:18px;height:18px;flex-shrink:0;}
+.ic svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+.logo{font-family:'Fraunces',serif;font-style:italic;font-size:22px;color:var(--ink);}
 .logo span{color:var(--green-dark);}
-.ic-svg{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;flex-shrink:0;}
-.ic-svg svg{width:100%;height:100%;}
-.fixed-navbar{position:fixed;left:0;right:0;bottom:0;z-index:50;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;align-items:center;gap:2px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -4px 16px rgba(14,42,27,0.06);}
-.fnav-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:6px 10px;border-radius:12px;background:transparent;color:var(--ink);text-decoration:none;font-size:11px;font-weight:600;white-space:nowrap;flex:1;text-align:center;}
-.fnav-btn:hover{background:var(--bg-soft);}
-.fnav-btn .ic-svg{width:20px;height:20px;color:var(--green-dark);}
-body{padding-bottom:74px;}
-.dash-topbar{display:none;padding:14px 18px;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:sticky;top:0;background:#fff;z-index:30;}
-.burger{width:38px;height:38px;border-radius:10px;border:1.5px solid var(--line);background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-direction:column;gap:4px;}
-.burger span{display:block;width:16px;height:2px;background:var(--ink);border-radius:2px;}
-.dash-shell{display:flex;min-height:100vh;}
-.sidebar{width:250px;flex-shrink:0;background:var(--bg-soft);border-right:1px solid var(--line);padding:24px 16px;position:sticky;top:0;height:100vh;overflow-y:auto;padding-bottom:90px;}
-.sidebar .logo{display:block;margin-bottom:30px;}
-.side-section{margin-bottom:22px;}
-.side-label{font-family:'Space Mono',monospace;font-size:10.5px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);padding:0 12px;margin-bottom:8px;}
-.side-link{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:10px;font-size:14px;font-weight:600;color:var(--ink);text-decoration:none;cursor:pointer;margin-bottom:2px;}
-.side-link:hover{background:#fff;}
+.shell{display:flex;min-height:100vh;}
+.sidebar{width:248px;flex-shrink:0;background:#fff;border-right:1px solid var(--line);padding:22px 14px;position:sticky;top:0;height:100vh;overflow-y:auto;}
+.sidebar .logo{display:block;padding:0 10px;margin-bottom:26px;}
+.side-label{font:700 10px 'Space Mono',monospace;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);padding:0 12px;margin:18px 0 6px;}
+.side-link{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;font-size:14px;font-weight:600;color:var(--ink);background:none;border:0;width:100%;text-align:left;cursor:pointer;}
+.side-link:hover{background:var(--bg-soft);}
 .side-link.active{background:var(--green);color:#fff;}
-.more-toggle{width:100%;border:none;background:none;cursor:pointer;}
-.more-toggle .chevron{width:14px;height:14px;transition:transform .2s;}
-.more-toggle .chevron svg{width:100%;height:100%;}
-.more-toggle.open .chevron{transform:rotate(180deg);}
-.more-menu-panel{display:none;padding-left:6px;margin-top:2px;border-left:2px solid var(--line);}
-.more-menu-panel.open{display:block;}
-.sub-link{font-size:13px;padding:9px 12px;}
-.sidebar-overlay{display:none;position:fixed;inset:0;background:rgba(14,42,27,0.5);z-index:35;}
-.sidebar-overlay.open{display:block;}
-.dash-main{flex:1;min-width:0;}
-.dash-header{padding:36px 28px 8px;}
-.dash-header .eyebrow{font-family:'Space Mono',monospace;font-size:11px;color:var(--orange);text-transform:uppercase;letter-spacing:2px;font-weight:700;margin-bottom:8px;}
-.dash-header h1{font-size:28px;}
-.dash-body{padding:0 28px 60px;max-width:640px;}
-.panel{background:#fff;color:var(--ink);border-radius:18px;padding:24px 22px;border:1px solid var(--line);box-shadow:0 2px 14px rgba(14,42,27,0.05);}
-.panel .sub{color:var(--muted);font-size:13px;margin-bottom:20px;}
-.field{margin-bottom:14px;}
-.field label{display:block;font-size:12px;font-family:'Space Mono',monospace;text-transform:uppercase;letter-spacing:0.5px;color:var(--muted);margin-bottom:6px;}
-.field input,.field select,.field textarea{width:100%;padding:11px 13px;border-radius:10px;border:1.5px solid var(--line);font-family:'Sora',sans-serif;font-size:14.5px;background:#fff;color:var(--ink);}
-.field textarea{resize:vertical;min-height:70px;}
-.form-actions{display:flex;gap:10px;margin-top:20px;}
-.btn-primary{flex:1;background:var(--green);color:#fff;border:none;padding:13px;border-radius:10px;font-weight:700;font-size:14.5px;cursor:pointer;font-family:'Sora',sans-serif;}
-.btn-primary:disabled{opacity:0.6;}
-.hint{font-size:11.5px;color:var(--muted);margin-top:4px;}
-.err-msg{font-size:12.5px;color:var(--err);margin-top:4px;display:none;}
-.err-msg.show{display:block;}
-.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 22px;border-radius:100px;font-size:13.5px;z-index:200;opacity:0;transition:opacity 0.3s;pointer-events:none;max-width:90%;text-align:center;}
-.toast.show{opacity:1;}
-.gate{padding:80px 20px;text-align:center;color:var(--muted);}
+.side-link .ic{color:var(--green-dark);}
+.side-link.active .ic{color:#fff;}
+.main{flex:1;min-width:0;}
+.topbar{display:none;align-items:center;justify-content:space-between;padding:14px 18px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30;}
+.burger{width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;}
+.burger span{width:16px;height:2px;background:var(--ink);border-radius:2px;}
+.overlay{display:none;position:fixed;inset:0;background:rgba(14,42,27,.45);z-index:35;}
+.overlay.open{display:block;}
+.wrap{max-width:820px;padding:26px 28px 40px;}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:18px;}
+.eyebrow{font:700 11px 'Space Mono',monospace;text-transform:uppercase;letter-spacing:.1em;color:var(--orange);}
+.head h1{font-size:30px;margin-top:6px;}
+.credits{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 16px;text-align:right;}
+.credits b{display:block;font:700 22px 'Fraunces',serif;}
+.credits small{font-size:11.5px;color:var(--muted);}
+.tabs{display:flex;gap:6px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:5px;margin-bottom:18px;}
+.tab{flex:1;padding:10px 8px;border:0;background:none;border-radius:10px;font:600 13.5px 'Sora',sans-serif;color:var(--muted);cursor:pointer;}
+.tab.active{background:var(--ink);color:#fff;}
+.panel{display:none;}
+.panel.active{display:block;}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;margin-bottom:14px;}
+.card h2{font-size:18px;margin-bottom:4px;}
+.card .sub{font-size:13px;color:var(--muted);margin-bottom:14px;}
+.methods{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.method{border:1.5px solid var(--line);border-radius:14px;padding:14px;cursor:pointer;background:#fff;}
+.method.active{border-color:var(--green);background:var(--bg-soft);}
+.method b{display:block;font-size:14px;}
+.method span{display:block;font-size:12px;color:var(--muted);margin-top:4px;line-height:1.4;}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px;}
+.tools input,.tools select,.field input,.field textarea{padding:11px 13px;border-radius:12px;border:1.5px solid var(--line);font:400 14px 'Sora',sans-serif;background:#fff;color:var(--ink);}
+.tools input{flex:1;min-width:160px;}
+.tools select{min-width:150px;}
+.tools input:focus,.tools select:focus,.field input:focus,.field textarea:focus{outline:none;border-color:var(--green);}
+.field{margin-bottom:12px;}
+.field label{display:block;font:700 10.5px 'Space Mono',monospace;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:6px;}
+.field input,.field textarea{width:100%;}
+.field textarea{min-height:140px;resize:vertical;}
+.counter{font-size:11.5px;color:var(--muted);text-align:right;margin-top:4px;}
+.row-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px;}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:9px 14px;border-radius:100px;font:600 12.5px 'Sora',sans-serif;border:1.5px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;}
+.btn:hover{border-color:var(--green);}
+.btn:disabled{opacity:.5;cursor:not-allowed;}
+.btn-fill{background:var(--green);border-color:var(--green);color:#fff;}
+.mlist{max-height:330px;overflow-y:auto;border:1.5px solid var(--line);border-radius:14px;}
+.mrow{display:flex;align-items:center;gap:12px;padding:11px 14px;border-bottom:1px solid var(--line);cursor:pointer;}
+.mrow:last-child{border-bottom:0;}
+.mrow:hover{background:var(--bg-soft);}
+.mrow input{width:17px;height:17px;accent-color:var(--green);flex-shrink:0;}
+.mav{width:34px;height:34px;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font:600 13px 'Fraunces',serif;flex-shrink:0;}
+.mtxt{flex:1;min-width:0;}
+.mtxt b{display:block;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.mtxt small{font:400 11px 'Space Mono',monospace;color:var(--muted);}
+.empty{padding:24px;text-align:center;color:var(--muted);font-size:13px;}
+.manual-note{font-size:12px;color:var(--muted);margin-top:6px;}
+.bad{color:var(--err);font-size:12.5px;margin-top:6px;}
+.preview{border:1.5px dashed var(--line);border-radius:14px;padding:16px;background:#FCFEFD;}
+.preview .ps{font-weight:700;font-size:14px;margin-bottom:8px;word-break:break-word;}
+.preview .pb{font-size:13.5px;line-height:1.6;color:var(--ink);white-space:pre-wrap;word-break:break-word;}
+.secure{background:var(--bg-soft);border-radius:18px;padding:18px 20px;margin-bottom:14px;}
+.secure h3{font-size:15.5px;margin-bottom:8px;display:flex;align-items:center;gap:8px;}
+.secure h3 .ic{color:var(--green-dark);}
+.secure ul{margin:0;padding-left:18px;font-size:12.5px;color:var(--muted);line-height:1.6;}
+.summary{position:sticky;bottom:84px;background:var(--ink);color:#fff;border-radius:18px;padding:16px 18px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;box-shadow:0 18px 36px -18px rgba(14,42,27,.6);z-index:20;}
+.summary .t{font-size:13px;color:rgba(255,255,255,.75);}
+.summary .t b{color:#fff;font:700 18px 'Fraunces',serif;}
+.summary .warn{font-size:12px;color:#FFB4AE;margin-top:4px;}
+.send{background:var(--green);color:#fff;border:0;padding:12px 22px;border-radius:100px;font:700 14px 'Sora',sans-serif;cursor:pointer;}
+.send:disabled{opacity:.4;cursor:not-allowed;}
+.hist{border-bottom:1px solid var(--line);padding:14px 0;}
+.hist:last-child{border-bottom:0;}
+.hist b{font-size:14px;display:block;}
+.hist small{font:400 11.5px 'Space Mono',monospace;color:var(--muted);}
+.gate{padding:90px 20px;text-align:center;color:var(--muted);}
 .gate h2{color:var(--ink);margin-bottom:10px;}
-.recipient-toolbar{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:var(--muted);margin:14px 0 8px;flex-wrap:wrap;gap:8px;}
-.icon-btn{background:none;border:1px solid var(--line);border-radius:8px;padding:6px 10px;cursor:pointer;font-size:12px;font-family:'Sora',sans-serif;color:var(--ink);}
-.recipient-toolbar .icon-btn{padding:5px 10px;font-size:11.5px;}
-.recipient-list{max-height:280px;overflow-y:auto;border:1.5px solid var(--line);border-radius:12px;padding:6px;}
-.recipient-row{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:8px;font-size:13.5px;}
-.recipient-row:hover{background:var(--bg-soft);}
-.recipient-row input{width:16px;height:16px;accent-color:var(--green);}
-.recipient-row .r-name{font-weight:600;}
-.recipient-row .r-meta{color:var(--muted);font-size:12px;margin-left:auto;font-family:'Space Mono',monospace;}
-.recipient-empty{padding:20px;text-align:center;color:var(--muted);font-size:13px;}
-.campaign-item{border-bottom:1px solid var(--line);padding:14px 0;}
-.campaign-item:last-child{border-bottom:none;}
-.campaign-subject{font-weight:700;font-size:14px;}
-.campaign-meta{font-size:12px;color:var(--muted);font-family:'Space Mono',monospace;margin-top:2px;}
-.method-tabs{display:flex;gap:8px;margin-bottom:16px;}
-.method-tab{flex:1;padding:12px;border-radius:12px;border:1.5px solid var(--line);background:#fff;text-align:center;cursor:pointer;font-weight:700;font-size:13.5px;color:var(--muted);}
-.method-tab.active{border-color:var(--green);background:var(--bg-soft);color:var(--green-dark);}
-.method-desc{font-size:12.5px;color:var(--muted);background:var(--bg-soft);border-radius:10px;padding:12px 14px;margin-bottom:16px;line-height:1.5;}
-.tab-nav{display:flex;gap:4px;padding:4px 28px 0;border-bottom:1px solid var(--line);margin-bottom:24px;overflow-x:auto;}
-.tab-btn{background:none;border:none;padding:12px 16px;font-family:'Sora',sans-serif;font-weight:700;font-size:13.5px;color:var(--muted);cursor:pointer;border-bottom:2.5px solid transparent;white-space:nowrap;}
-.tab-btn.active{color:var(--green-dark);border-bottom-color:var(--green);}
-.tab-content{display:none;}
-.tab-content.active{display:block;}
+.toast{position:fixed;bottom:96px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 22px;border-radius:100px;font-size:13.5px;z-index:200;opacity:0;transition:opacity .3s;pointer-events:none;max-width:90%;text-align:center;}
+.toast.show{opacity:1;}
+.fixed-navbar{position:fixed;left:0;right:0;bottom:0;z-index:50;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;align-items:center;gap:2px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -4px 16px rgba(14,42,27,.06);}
+.fnav-btn{display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 10px;border-radius:12px;color:var(--ink);font:600 11px 'Sora',sans-serif;flex:1;text-align:center;}
+.fnav-btn svg{width:20px;height:20px;stroke:var(--green-dark);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
 @media(max-width:880px){
-.dash-topbar{display:flex;}
+.topbar{display:flex;}
 .sidebar{position:fixed;left:0;top:0;bottom:0;z-index:40;transform:translateX(-100%);transition:transform .25s ease;}
-.sidebar.open{transform:translateX(0);box-shadow:8px 0 24px rgba(0,0,0,0.15);}
-.dash-header,.tab-nav,.dash-body{padding-left:20px;padding-right:20px;}
+.sidebar.open{transform:translateX(0);box-shadow:8px 0 24px rgba(0,0,0,.15);}
+.wrap{padding:18px 16px 40px;}
+.methods{grid-template-columns:1fr;}
 }
 </style>
 </head>
 <body>
-<div class="dash-topbar">
-<button class="burger" onclick="toggleSidebar()"><span></span><span></span><span></span></button>
-<a class="logo" href="index" style="font-size:19px;">Kon<span>tak</span></a>
-<div style="width:38px;"></div>
+
+<div class="topbar">
+<button class="burger" onclick="toggleSidebar()" aria-label="Menu"><span></span><span></span><span></span></button>
+<a class="logo" href="index.html" style="font-size:19px;">Kon<span>tak</span></a>
+<span style="width:38px;"></span>
 </div>
-<div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
-<nav class="fixed-navbar" id="fixedNavbar"></nav>
-<div class="dash-shell">
+<div class="overlay" id="overlay" onclick="closeSidebar()"></div>
+
+<div class="shell">
 <aside class="sidebar" id="sidebar">
-<a class="logo" href="index">Kon<span>tak</span></a>
-<div class="side-section">
-<div class="side-label">Mon compte</div>
-<a class="side-link" href="dashboard"><span class="ic-svg" id="icOverview"></span> Vue d'ensemble</a>
-</div>
-<div class="side-section">
-<div class="side-label">Naviguer</div>
-<a class="side-link" href="annuaire"><span class="ic-svg" id="icAnnuaire"></span> Annuaire</a>
-<a class="side-link active" href="mail"><span class="ic-svg" id="icMail2"></span> Campagnes mail</a>
-</div>
-<div class="side-section">
-<button class="side-link more-toggle open" id="moreMenuToggle" onclick="toggleMoreMenu()">
-<span class="ic-svg" id="icMore"></span> Plus
-<span class="ic-svg chevron" id="icChevron" style="margin-left:auto;"></span>
-</button>
-<div class="more-menu-panel open" id="moreMenuPanel">
-<a class="side-link sub-link" href="abonnement"><span class="ic-svg" id="icWallet"></span> Crédits & Abonnement</a>
-<a class="side-link sub-link" href="support"><span class="ic-svg" id="icSupport"></span> Support</a>
-<a class="side-link sub-link" href="faq"><span class="ic-svg" id="icFaq"></span> FAQ</a>
-<a class="side-link sub-link" href="parrainage"><span class="ic-svg" id="icReferral"></span> Parrainage</a>
-<a class="side-link sub-link" href="reseau"><span class="ic-svg" id="icNetwork"></span> Réseau</a>
-<a class="side-link sub-link" href="gain"><span class="ic-svg" id="icGain"></span> Gains</a>
-<a class="side-link sub-link" href="conditions"><span class="ic-svg" id="icConditions"></span> Conditions</a>
-<a class="side-link sub-link" href="politique"><span class="ic-svg" id="icPolitique"></span> Politique</a>
-</div>
-</div>
-<div class="side-section">
+<a class="logo" href="index.html">Kon<span>tak</span></a>
+<div class="side-label">Mon espace</div>
+<a class="side-link" href="dashboard.html"><span class="ic" data-i="home"></span> Tableau de bord</a>
+<a class="side-link" href="profile.html"><span class="ic" data-i="user"></span> Ma fiche</a>
+<div class="side-label">Découvrir</div>
+<a class="side-link" href="annuaire.html"><span class="ic" data-i="grid"></span> Annuaire</a>
+<a class="side-link" href="business.html"><span class="ic" data-i="message"></span> Groupes WhatsApp</a>
+<a class="side-link" href="cagnotte.html"><span class="ic" data-i="gift"></span> Cagnotte</a>
+<div class="side-label">Développer</div>
+<a class="side-link active" href="mail.html"><span class="ic" data-i="mail"></span> Campagnes mail</a>
+<a class="side-link" href="parrainage.html"><span class="ic" data-i="referral"></span> Parrainage</a>
+<a class="side-link" href="gain.html"><span class="ic" data-i="gain"></span> Gains</a>
+<a class="side-link" href="abonnement.html"><span class="ic" data-i="wallet"></span> Crédits & abonnement</a>
+<div class="side-label">Aide</div>
+<a class="side-link" href="support.html"><span class="ic" data-i="support"></span> Support</a>
+<a class="side-link" href="faq.html"><span class="ic" data-i="faq"></span> FAQ</a>
+<a class="side-link" href="conditions.html"><span class="ic" data-i="doc"></span> Conditions</a>
 <div class="side-label">Session</div>
-<a class="side-link" href="#" data-action="logout"><span class="ic-svg" id="icLogout"></span> Déconnexion</a>
-</div>
+<button class="side-link" data-action="logout"><span class="ic" data-i="logout"></span> Déconnexion</button>
 </aside>
-<main class="dash-main">
+
+<main class="main">
 <div id="gateMsg" class="gate" style="display:none;">
 <h2>Connexion requise</h2>
-<p>Tu dois être connecté pour créer une campagne mail.</p>
+<p>Connecte-toi pour créer une campagne.</p>
 <br>
-<a class="btn-fill" href="connexion">Se connecter</a>
+<a class="btn btn-fill" href="connexion.html">Se connecter</a>
 </div>
-<div id="dashContent" style="display:none;">
-<div class="dash-header" style="padding-bottom:0;">
+
+<div id="pageContent" class="wrap" style="display:none;">
+<div class="head">
+<div>
 <div class="eyebrow">Communication</div>
 <h1>Campagnes mail</h1>
 </div>
-<div class="tab-nav">
-<button class="tab-btn active" data-tab="tab-compose" onclick="switchTab('tab-compose')">Nouvelle campagne</button>
-<button class="tab-btn" data-tab="tab-history" onclick="switchTab('tab-history')">Historique</button>
+<div class="credits"><b id="creditsVal">0</b><small>crédits · 2 par email</small></div>
 </div>
-<div class="dash-body" style="max-width:720px;">
-<div class="tab-content active" id="tab-compose">
-<div class="panel" style="margin-bottom:20px;">
-<h3 style="margin-bottom:12px;">Méthode d'envoi</h3>
-<div class="method-tabs">
-<div class="method-tab active" id="methodManuelTab" onclick="setMethod('manuel')">Manuel</div>
-<div class="method-tab" id="methodAutoTab" onclick="setMethod('automatique')">Automatique</div>
+
+<div class="tabs">
+<button class="tab active" data-tab="compose">Nouvelle campagne</button>
+<button class="tab" data-tab="history">Historique</button>
 </div>
-<div class="method-desc" id="methodDesc">
-Ton application mail par défaut s'ouvrira avec tous les destinataires en copie cachée (Cci). Tu cliques toi-même sur envoyer.
+
+<section class="panel active" id="panel-compose">
+
+<div class="card">
+<h2>Méthode d'envoi</h2>
+<div class="sub">Choisis comment la campagne part.</div>
+<div class="methods">
+<div class="method active" id="m-manuel" data-m="manuel">
+<b>Manuel</b>
+<span>Ton application mail s'ouvre avec les destinataires en copie cachée. Tu envoies toi-même. 50 max.</span>
 </div>
-</div>
-<div class="panel" style="margin-bottom:20px;">
-<h3 style="margin-bottom:4px;">Destinataires</h3>
-<div class="sub">Choisis à qui envoyer cette campagne.</div>
-<div class="field">
-<label>Filtrer par secteur</label>
-<select id="m-sector-filter"><option value="">Tous les secteurs</option></select>
-</div>
-<div class="field">
-<label>Filtrer par ville</label>
-<input type="text" id="m-city-filter" placeholder="Ex: Dakar (laisser vide pour toutes)">
-</div>
-<div class="recipient-toolbar">
-<span id="recipientCount">0 destinataire(s) sélectionné(s)</span>
-<div>
-<button type="button" class="icon-btn" onclick="selectAllRecipients(true)">Tout cocher</button>
-<button type="button" class="icon-btn" onclick="selectAllRecipients(false)">Tout décocher</button>
+<div class="method" id="m-automatique" data-m="automatique">
+<b>Automatique</b>
+<span>Kontak envoie directement, par petits groupes. 200 max.</span>
 </div>
 </div>
-<div class="recipient-list" id="recipientList"></div>
+</div>
+
+<div class="card">
+<h2>Destinataires</h2>
+<div class="sub">Coche les membres à qui écrire.</div>
+<div class="tools">
+<input type="text" id="searchInput" placeholder="Rechercher un nom, un business, une ville…">
+<select id="sectorFilter"><option value="">Tous les secteurs</option></select>
+</div>
+<div class="row-top">
+<span class="manual-note" id="visibleCount"></span>
+<button class="btn" id="toggleVisible">Tout cocher</button>
+</div>
+<div class="mlist" id="memberList"><div class="empty">Chargement…</div></div>
+
 <div class="field" style="margin-top:16px;">
-<label>Ou coller des emails manuellement</label>
-<textarea id="m-manual" placeholder="email1@exemple.com, email2@exemple.com…"></textarea>
-<div class="hint">Séparés par des virgules. S'ajoutent aux destinataires cochés ci-dessus.</div>
+<label>Ajouter des emails à la main</label>
+<textarea id="manualInput" style="min-height:70px;" placeholder="email1@exemple.com, email2@exemple.com"></textarea>
+<div class="manual-note" id="manualNote">Séparés par des virgules, espaces ou retours à la ligne.</div>
+<div class="bad" id="manualBad" style="display:none;"></div>
 </div>
 </div>
-<div class="panel">
-<h3 style="margin-bottom:4px;">Message</h3>
-<div class="sub">Rédige le contenu de ta campagne.</div>
-<div class="field"><label>Objet</label><input type="text" id="m-subject" placeholder="Ex: Nouvelle offre spéciale…"></div>
-<div class="field"><label>Message</label><textarea id="m-body" style="min-height:160px;" placeholder="Écris ton message ici…"></textarea></div>
-<div class="err-msg" id="errMail"></div>
-<div class="form-actions">
-<button type="button" class="btn-primary" id="sendCampaignBtn" onclick="sendCampaign()">Générer l'envoi</button>
+
+<div class="card">
+<h2>Message</h2>
+<div class="sub">Le message est envoyé en texte brut.</div>
+<div class="field">
+<label>Objet</label>
+<input type="text" id="subject" maxlength="150" placeholder="Ex : Nouvelle offre cette semaine">
+<div class="counter"><span id="subjectCount">0</span>/150</div>
+</div>
+<div class="field">
+<label>Message</label>
+<textarea id="body" maxlength="5000" placeholder="Écris ton message ici…"></textarea>
+<div class="counter"><span id="bodyCount">0</span>/5000</div>
+</div>
+<div class="preview">
+<div class="ps" id="previewSubject">Objet du mail</div>
+<div class="pb" id="previewBody">Ton message apparaîtra ici.</div>
 </div>
 </div>
+
+<div class="secure">
+<h3><span class="ic" data-i="shield"></span> Sécurité et limites</h3>
+<ul>
+<li>En mode automatique, les adresses des membres ne quittent jamais le serveur.</li>
+<li>En mode manuel, seules les adresses que tu as choisies te sont transmises, pour ouvrir ton application mail.</li>
+<li>Le message est envoyé en texte : les balises HTML sont neutralisées.</li>
+<li>Limite : 5 campagnes par heure.</li>
+<li>Les crédits sont débités dès la génération de la campagne, y compris en mode manuel.</li>
+</ul>
 </div>
-<div class="tab-content" id="tab-history">
-<div class="panel">
-<h3 style="margin-bottom:4px;">Campagnes précédentes</h3>
-<div class="sub">Historique des envois groupés.</div>
-<div id="campaignHistory"></div>
+
+<div class="summary">
+<div>
+<div class="t"><b id="sumRecipients">0</b> destinataire(s) · coût <b id="sumCost">0</b> crédits</div>
+<div class="warn" id="sumWarn"></div>
 </div>
+<button class="send" id="sendBtn" disabled>Envoyer</button>
 </div>
+</section>
+
+<section class="panel" id="panel-history">
+<div class="card">
+<h2>Campagnes précédentes</h2>
+<div class="sub">Tes 50 dernières campagnes.</div>
+<div id="historyList"><div class="empty">Aucune campagne pour l'instant.</div></div>
 </div>
+</section>
 </div>
 </main>
 </div>
+
 <div class="toast" id="toast"></div>
+<nav class="fixed-navbar" id="fixedNavbar"></nav>
+
 <script>
-// ---- Plus aucune clé Supabase ici : tout passe par /api/* ----
-
 const SECTORS = ['Commerce','Mode & beauté','Restauration','Services','Tech & digital','Immobilier','Éducation','Autre'];
-
-function escapeHtml(s){
-const d = document.createElement('div');
-d.textContent = s || '';
-return d.innerHTML;
-}
-function showToast(msg){
-let t = document.getElementById('toast');
-if(!t){
-t = document.createElement('div');
-t.id = 'toast';
-t.className = 'toast';
-document.body.appendChild(t);
-}
-t.textContent = msg;
-t.classList.add('show');
-setTimeout(()=>t.classList.remove('show'), 3200);
-}
-function showErr(id,msg){ const e=document.getElementById(id); if(!e) return; e.textContent=msg; e.classList.add('show'); }
-function hideErr(id){ const e=document.getElementById(id); if(e) e.classList.remove('show'); }
-
-let CURRENT_USER = null;
-let CURRENT_PROFILE = null;
-let CURRENT_METHOD = 'manuel';
-
-async function initNav(){
-try{
-const res = await fetch('/api/auth/session', { credentials: 'include' });
-const data = await res.json();
-CURRENT_USER = data.user || null;
-CURRENT_PROFILE = CURRENT_USER ? CURRENT_USER.profile : null;
-}catch(e){
-CURRENT_USER = null;
-CURRENT_PROFILE = null;
-}
-const isAdmin = !!(CURRENT_USER && CURRENT_USER.isAdmin);
-return { user: CURRENT_USER, profile: CURRENT_PROFILE, isAdmin };
-}
-
-async function logout(){
-await fetch('/api/auth/session', { method: 'DELETE', credentials: 'include' });
-window.location.href = 'index';
-}
-
-document.addEventListener('click', (e)=>{
-if(e.target && e.target.matches('[data-action="logout"]')){
-e.preventDefault();
-logout();
-}
-});
-
+const MAX_RECIPIENTS = 200, MAX_MANUEL = 50, MAX_SUBJECT = 150, MAX_BODY = 5000;
+const EMAIL_RE = /^[^\s@,<>"';]+@[^\s@,<>"';]+\.[^\s@,<>"';]+$/;
 const ICONS = {
-grid: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>',
-logout: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>',
-home: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7"/><path d="M9 22V12h6v10"/></svg>',
-mail: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>',
-support: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.2"/><path d="m5.2 5.2 3.3 3.3M18.8 5.2l-3.3 3.3M5.2 18.8l3.3-3.3M18.8 18.8l-3.3-3.3"/></svg>',
-faq: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 4.9.8c0 1.7-2.4 2-2.4 3.7"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>',
-referral: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="3"/><path d="M2 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><circle cx="17.5" cy="8.5" r="2.3"/><path d="M15.2 14.6c2.6.2 4.8 2.2 4.8 5.4"/></svg>',
-network: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M8.2 7.3 10.5 16M15.8 7.3 13.5 16M8.3 6h7.4"/></svg>',
-gain: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 17 9 11 13 15 21 7"/><polyline points="15 7 21 7 21 13"/></svg>',
-document: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l5 5v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v5h5"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="15" y2="17"/></svg>',
-shield: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 5v6c0 5 3.4 8.7 8 11 4.6-2.3 8-6 8-11V5l-8-3Z"/></svg>',
-wallet: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h13a1 1 0 0 1 1 1v3"/><path d="M3 7v11a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-6a1 1 0 0 0-1-1h-5a2 2 0 0 0 0 4h5.5"/></svg>',
-menu: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>',
-chevronDown: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>'
+home:'<path d="m3 9 9-7 9 7"/><path d="M9 22V12h6v10"/>',
+user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',
+grid:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
+message:'<path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 8.4 8.4 0 0 1-4-1L3 20l1-4.5A8.4 8.4 0 0 1 3 11.5 8.5 8.5 0 0 1 11.5 3 8.5 8.5 0 0 1 21 11.5z"/>',
+gift:'<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/>',
+mail:'<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/>',
+referral:'<circle cx="8" cy="8" r="3"/><path d="M2 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><circle cx="17.5" cy="8.5" r="2.3"/><path d="M15.2 14.6c2.6.2 4.8 2.2 4.8 5.4"/>',
+gain:'<polyline points="3 17 9 11 13 15 21 7"/><polyline points="15 7 21 7 21 13"/>',
+wallet:'<path d="M3 7a2 2 0 0 1 2-2h13a1 1 0 0 1 1 1v3"/><path d="M3 7v11a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-6a1 1 0 0 0-1-1h-5a2 2 0 0 0 0 4h5.5"/>',
+support:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.2"/>',
+faq:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 4.9.8c0 1.7-2.4 2-2.4 3.7"/><line x1="12" y1="17" x2="12.01" y2="17"/>',
+doc:'<path d="M7 3h7l5 5v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v5h5"/>',
+logout:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/>',
+shield:'<path d="M12 2 4 5v6c0 5 3.4 8.7 8 11 4.6-2.3 8-6 8-11V5l-8-3Z"/>'
 };
-function icon(key, cls){
-return `<span class="ic-svg ${cls||''}">${ICONS[key] || ICONS.grid}</span>`;
-}
+function svg(k){ return `<svg viewBox="0 0 24 24">${ICONS[k]||''}</svg>`; }
+document.querySelectorAll('[data-i]').forEach(el=> el.innerHTML = svg(el.dataset.i));
 
-async function loadNavItems(){
-try{
-const res = await fetch('/api/nav-items');
-if(!res.ok) throw new Error('nav-items indisponible');
-const data = await res.json();
-return data.items || [];
-}catch(e){ console.error(e); return []; }
-}
+function esc(s){ const d=document.createElement('div'); d.textContent=s??''; return d.innerHTML; }
+function initials(s){ return (s||'').trim().split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase(); }
+function fmt(n){ return (Number(n)||0).toLocaleString('fr-FR'); }
+function toast(m){ const t=document.getElementById('toast'); t.textContent=m; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),3400); }
+function toggleSidebar(){ document.getElementById('sidebar').classList.toggle('open'); document.getElementById('overlay').classList.toggle('open'); }
+function closeSidebar(){ document.getElementById('sidebar').classList.remove('open'); document.getElementById('overlay').classList.remove('open'); }
 
-function toggleSidebar(){
-document.getElementById('sidebar').classList.toggle('open');
-document.getElementById('sidebarOverlay').classList.toggle('open');
-}
-function closeSidebar(){
-document.getElementById('sidebar').classList.remove('open');
-document.getElementById('sidebarOverlay').classList.remove('open');
-}
-document.getElementById('icOverview').innerHTML = ICONS.home;
-document.getElementById('icMail2').innerHTML = ICONS.mail;
-document.getElementById('icAnnuaire').innerHTML = ICONS.grid;
-document.getElementById('icWallet').innerHTML = ICONS.wallet;
-document.getElementById('icSupport').innerHTML = ICONS.support;
-document.getElementById('icFaq').innerHTML = ICONS.faq;
-document.getElementById('icReferral').innerHTML = ICONS.referral;
-document.getElementById('icNetwork').innerHTML = ICONS.network;
-document.getElementById('icGain').innerHTML = ICONS.gain;
-document.getElementById('icConditions').innerHTML = ICONS.document;
-document.getElementById('icPolitique').innerHTML = ICONS.shield;
-document.getElementById('icMore').innerHTML = ICONS.menu;
-document.getElementById('icChevron').innerHTML = ICONS.chevronDown;
-function toggleMoreMenu(){
-document.getElementById('moreMenuPanel').classList.toggle('open');
-document.getElementById('moreMenuToggle').classList.toggle('open');
-}
-document.getElementById('icLogout').innerHTML = ICONS.logout;
+let MEMBERS = [];
+let CAMPAIGNS = [];
+let CREDITS = 0;
+let METHOD = 'manuel';
+const SELECTED = new Set();
 
-async function renderFixedNavbar(){
-const items = await loadNavItems();
-const bar = document.getElementById('fixedNavbar');
-if(items.length===0){ bar.style.display='none'; return; }
-bar.innerHTML = items.map(it=>`
-<a class="fnav-btn" href="${escapeHtml(it.url)}">${icon(it.icon)}<span>${escapeHtml(it.label)}</span></a>
-`).join('');
-}
-renderFixedNavbar();
-
-function switchTab(id){
-document.querySelectorAll('.tab-btn').forEach(b=> b.classList.toggle('active', b.dataset.tab===id));
-document.querySelectorAll('.tab-content').forEach(c=> c.classList.toggle('active', c.id===id));
-if(id==='tab-history') loadCampaignHistory();
-}
-
-function setMethod(m){
-CURRENT_METHOD = m;
-document.getElementById('methodManuelTab').classList.toggle('active', m==='manuel');
-document.getElementById('methodAutoTab').classList.toggle('active', m==='automatique');
-document.getElementById('methodDesc').textContent = m==='manuel'
-? "Ton application mail par défaut s'ouvrira avec tous les destinataires en copie cachée (Cci). Tu cliques toi-même sur envoyer."
-: "Le serveur envoie directement les emails via l'adresse Gmail configurée, par petits paquets. Aucune action de ta part après avoir cliqué sur Envoyer.";
-document.getElementById('sendCampaignBtn').textContent = m==='manuel' ? "Générer l'envoi groupé" : "Envoyer automatiquement";
-}
-
-let allDirectory = [];
-let mailData = null;
-
-async function loadMailData(){
-try{
-const res = await fetch('/api/mail', { credentials: 'include' });
-if(!res.ok) throw new Error('Accès refusé');
-mailData = await res.json();
-allDirectory = (mailData.recipients || []).filter(p=>p.email);
-}catch(e){
-allDirectory = [];
-}
-document.getElementById('m-sector-filter').innerHTML = '<option value="">Tous les secteurs</option>' + SECTORS.map(s=>`<option>${s}</option>`).join('');
-renderRecipients();
-}
-
-function renderRecipients(){
-const sector = document.getElementById('m-sector-filter').value;
-const city = document.getElementById('m-city-filter').value.trim().toLowerCase();
-const list = allDirectory.filter(p=>{
-const matchSector = !sector || p.secteur === sector;
-const matchCity = !city || (p.ville||'').toLowerCase().includes(city);
-return matchSector && matchCity;
+document.addEventListener('click', async (e)=>{
+const b = e.target.closest('[data-action="logout"]');
+if(!b) return;
+await fetch('/api/auth/session', { method:'DELETE', credentials:'include' });
+window.location.href = 'index.html';
 });
-const el = document.getElementById('recipientList');
-if(list.length===0){
-el.innerHTML = `<div class="recipient-empty">Aucun membre ne correspond à ces filtres.</div>`;
-}else{
-el.innerHTML = list.map(p=>`
-<label class="recipient-row">
-<input type="checkbox" class="recipient-check" value="${escapeHtml(p.email)}">
-<span class="r-name">${escapeHtml(p.business || p.nom)}</span>
-<span class="r-meta">${escapeHtml(p.ville||'')}</span>
-</label>
-`).join('');
-}
-updateRecipientCount();
-}
-document.getElementById('m-sector-filter').addEventListener('change', renderRecipients);
-document.getElementById('m-city-filter').addEventListener('input', renderRecipients);
-document.getElementById('recipientList').addEventListener('change', updateRecipientCount);
 
-function updateRecipientCount(){
-const n = document.querySelectorAll('.recipient-check:checked').length;
-document.getElementById('recipientCount').textContent = `${n} destinataire${n!==1?'s':''} sélectionné${n!==1?'s':''} · coût estimé : ${n*2} crédits`;
-}
-function selectAllRecipients(state){
-document.querySelectorAll('.recipient-check').forEach(cb=> cb.checked = state);
-updateRecipientCount();
+document.querySelectorAll('.tab').forEach(t=> t.addEventListener('click', ()=>{
+document.querySelectorAll('.tab').forEach(x=> x.classList.toggle('active', x===t));
+document.querySelectorAll('.panel').forEach(p=> p.classList.toggle('active', p.id==='panel-'+t.dataset.tab));
+}));
+
+document.querySelectorAll('.method').forEach(m=> m.addEventListener('click', ()=>{
+METHOD = m.dataset.m;
+document.querySelectorAll('.method').forEach(x=> x.classList.toggle('active', x===m));
+renderSummary();
+}));
+
+function parseManual(){
+const raw = document.getElementById('manualInput').value;
+const parts = raw.split(/[\s,;]+/).map(s=>s.trim().toLowerCase()).filter(Boolean);
+const unique = [...new Set(parts)];
+return { valid: unique.filter(e=>EMAIL_RE.test(e)), invalid: unique.filter(e=>!EMAIL_RE.test(e)) };
 }
 
-async function sendCampaign(){
-const checked = Array.from(document.querySelectorAll('.recipient-check:checked')).map(cb=>cb.value);
-const manual = document.getElementById('m-manual').value.split(',').map(s=>s.trim()).filter(Boolean);
-const recipients = Array.from(new Set([...checked, ...manual]));
-const subject = document.getElementById('m-subject').value.trim();
-const body = document.getElementById('m-body').value.trim();
-
-if(recipients.length===0){ showErr('errMail','Sélectionne au moins un destinataire.'); return; }
-if(!subject || !body){ showErr('errMail','Ajoute un objet et un message.'); return; }
-hideErr('errMail');
-
-const btn = document.getElementById('sendCampaignBtn');
-btn.disabled = true; btn.textContent = CURRENT_METHOD==='manuel' ? 'Préparation…' : 'Envoi en cours…';
-
-try{
-const res = await fetch('/api/mail', {
-method: 'POST',
-headers: { 'Content-Type': 'application/json' },
-credentials: 'include',
-body: JSON.stringify({ subject, body, recipients, method: CURRENT_METHOD })
+function filteredMembers(){
+const q = document.getElementById('searchInput').value.trim().toLowerCase();
+const sector = document.getElementById('sectorFilter').value;
+return MEMBERS.filter(m=>{
+const hay = [m.nom, m.business, m.ville].join(' ').toLowerCase();
+return (!q || hay.includes(q)) && (!sector || m.secteur === sector);
 });
-const data = await res.json();
-
-if(res.status === 402){
-showErr('errMail', data.error);
-setTimeout(()=> window.location.href = 'abonnement', 1800);
-return;
-}
-if(!res.ok) throw new Error(data.error || "Erreur lors de l'envoi.");
-
-if(CURRENT_METHOD==='manuel'){
-const mailto = `mailto:?bcc=${encodeURIComponent(recipients.join(','))}&subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-window.location.href = mailto;
-showToast(`Campagne prête ✓ ${data.creditsSpent} crédits débités. Envoie depuis ton application mail.`);
-}else{
-showToast(`Campagne envoyée ✓ ${data.creditsSpent} crédits débités (${data.creditsRemaining} restants)`);
 }
 
-}catch(err){
-showErr('errMail', err.message || "Erreur lors de l'envoi.");
-}finally{
-btn.disabled = false;
-setMethod(CURRENT_METHOD);
-}
-}
-
-function loadCampaignHistory(){
-const el = document.getElementById('campaignHistory');
-const campaigns = (mailData && mailData.campaigns) || [];
-if(campaigns.length===0){
-el.innerHTML = '<div class="recipient-empty">Aucune campagne envoyée pour l\'instant.</div>';
-return;
-}
-el.innerHTML = campaigns.map(c=>`
-<div class="campaign-item">
-<div class="campaign-subject">${escapeHtml(c.subject)} <span style="color:var(--muted);font-weight:400;font-size:12px;">(${c.method||'manuel'})</span></div>
-<div class="campaign-meta">${c.recipients_count} destinataire(s) · ${new Date(c.created_at).toLocaleDateString('fr-FR', {day:'numeric', month:'short', year:'numeric'})}</div>
+function renderMembers(){
+const list = filteredMembers();
+const el = document.getElementById('memberList');
+document.getElementById('visibleCount').textContent = `${list.length} membre(s) affiché(s) · ${SELECTED.size} coché(s)`;
+if(list.length === 0){
+el.innerHTML = '<div class="empty">Aucun membre ne correspond.</div>';
+} else {
+el.innerHTML = list.map(m=>`
+<label class="mrow">
+<input type="checkbox" data-id="${esc(m.user_id)}" ${SELECTED.has(m.user_id)?'checked':''}>
+<div class="mav">${esc(initials(m.business || m.nom))}</div>
+<div class="mtxt">
+<b>${esc(m.business || m.nom)}</b>
+<small>${esc(m.secteur||'')}${m.ville ? ' · '+esc(m.ville) : ''}</small>
 </div>
-`).join('');
+</label>`).join('');
+}
+const allVisibleChecked = list.length > 0 && list.every(m=>SELECTED.has(m.user_id));
+document.getElementById('toggleVisible').textContent = allVisibleChecked ? 'Tout décocher' : 'Tout cocher';
+renderSummary();
+}
+
+document.getElementById('memberList').addEventListener('change', (e)=>{
+const cb = e.target;
+if(cb.type !== 'checkbox') return;
+if(cb.checked) SELECTED.add(cb.dataset.id); else SELECTED.delete(cb.dataset.id);
+renderMembers();
+});
+
+document.getElementById('toggleVisible').addEventListener('click', ()=>{
+const list = filteredMembers();
+const allChecked = list.length > 0 && list.every(m=>SELECTED.has(m.user_id));
+list.forEach(m=> allChecked ? SELECTED.delete(m.user_id) : SELECTED.add(m.user_id));
+renderMembers();
+});
+
+document.getElementById('searchInput').addEventListener('input', renderMembers);
+document.getElementById('sectorFilter').addEventListener('change', renderMembers);
+
+document.getElementById('manualInput').addEventListener('input', ()=>{
+const { invalid } = parseManual();
+const bad = document.getElementById('manualBad');
+if(invalid.length){
+bad.style.display='block';
+bad.textContent = 'Adresse invalide : ' + invalid.slice(0,3).join(', ') + (invalid.length>3 ? '…' : '');
+} else {
+bad.style.display='none';
+}
+renderSummary();
+});
+
+function totalRecipients(){
+const { valid } = parseManual();
+const set = new Set([...SELECTED.size ? [] : [], ...valid]);
+return SELECTED.size + set.size;
+}
+
+function renderSummary(){
+const { invalid } = parseManual();
+const n = totalRecipients();
+const cost = n * 2;
+document.getElementById('sumRecipients').textContent = fmt(n);
+document.getElementById('sumCost').textContent = fmt(cost);
+const warn = [];
+let blocked = false;
+if(n === 0){ blocked = true; }
+if(invalid.length){ blocked = true; warn.push('corrige les adresses invalides'); }
+if(n > MAX_RECIPIENTS){ blocked = true; warn.push(`maximum ${MAX_RECIPIENTS} destinataires`); }
+if(METHOD === 'manuel' && n > MAX_MANUEL){ blocked = true; warn.push(`maximum ${MAX_MANUEL} en mode manuel`); }
+if(cost > CREDITS){ blocked = true; warn.push(`il te manque ${fmt(cost - CREDITS)} crédits`); }
+document.getElementById('sumWarn').textContent = warn.join(' · ');
+document.getElementById('sendBtn').disabled = blocked || !document.getElementById('subject').value.trim() || !document.getElementById('body').value.trim();
+}
+
+function updatePreview(){
+const s = document.getElementById('subject').value;
+const b = document.getElementById('body').value;
+document.getElementById('subjectCount').textContent = s.length;
+document.getElementById('bodyCount').textContent = b.length;
+document.getElementById('previewSubject').textContent = s.trim() || 'Objet du mail';
+document.getElementById('previewBody').textContent = b.trim() || 'Ton message apparaîtra ici.';
+renderSummary();
+}
+document.getElementById('subject').addEventListener('input', updatePreview);
+document.getElementById('body').addEventListener('input', updatePreview);
+
+function renderHistory(){
+const el = document.getElementById('historyList');
+if(CAMPAIGNS.length === 0){
+el.innerHTML = '<div class="empty">Aucune campagne pour l\'instant.</div>';
+return;
+}
+el.innerHTML = CAMPAIGNS.map(c=>`
+<div class="hist">
+<b>${esc(c.subject)}</b>
+<small>${c.recipients_count} destinataire(s) · ${esc(c.method||'manuel')} · ${new Date(c.created_at).toLocaleDateString('fr-FR',{day:'numeric',month:'short',year:'numeric'})}</small>
+</div>`).join('');
+}
+
+document.getElementById('sendBtn').addEventListener('click', async ()=>{
+const { valid } = parseManual();
+const subject = document.getElementById('subject').value.trim();
+const body = document.getElementById('body').value.trim();
+if(!subject || !body){ toast('Ajoute un objet et un message.'); return; }
+const btn = document.getElementById('sendBtn');
+btn.disabled = true;
+btn.textContent = METHOD === 'manuel' ? 'Préparation…' : 'Envoi…';
+try{
+const r = await fetch('/api/mail', {
+method:'POST',
+headers:{'Content-Type':'application/json'},
+credentials:'include',
+body: JSON.stringify({ subject, body, memberIds:[...SELECTED], manualEmails: valid, method: METHOD })
+});
+const d = await r.json();
+if(r.status === 402){
+toast(d.error);
+setTimeout(()=> window.location.href='abonnement.html', 1800);
+return;
+}
+if(!r.ok) throw new Error(d.error || "Erreur lors de l'envoi.");
+
+CREDITS = d.creditsRemaining;
+document.getElementById('creditsVal').textContent = fmt(CREDITS);
+
+if(METHOD === 'manuel'){
+const bcc = (d.recipients || []).join(',');
+window.location.href = `mailto:?bcc=${encodeURIComponent(bcc)}&subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+toast(`Campagne prête · ${d.creditsSpent} crédits débités`);
+} else {
+toast(`Campagne envoyée · ${d.creditsSpent} crédits débités`);
+SELECTED.clear();
+document.getElementById('manualInput').value = '';
+document.getElementById('subject').value = '';
+document.getElementById('body').value = '';
+updatePreview();
+renderMembers();
+loadData();
+}
+}catch(err){
+toast(err.message);
+}finally{
+btn.textContent = 'Envoyer';
+renderSummary();
+}
+});
+
+async function renderNavbar(){
+const bar = document.getElementById('fixedNavbar');
+try{
+const r = await fetch('/api/nav-items');
+const d = await r.json();
+const items = d.items || [];
+if(!items.length){ bar.style.display='none'; return; }
+bar.innerHTML = items.map(it=>`<a class="fnav-btn" href="${esc(it.url)}"><svg viewBox="0 0 24 24">${ICONS[it.icon]||ICONS.grid}</svg><span>${esc(it.label)}</span></a>`).join('');
+}catch(e){ bar.style.display='none'; }
+}
+
+async function loadData(){
+try{
+const r = await fetch('/api/mail', { credentials:'include' });
+if(!r.ok) throw new Error('Chargement impossible');
+const d = await r.json();
+MEMBERS = d.members || [];
+CAMPAIGNS = d.campaigns || [];
+CREDITS = d.credits || 0;
+document.getElementById('creditsVal').textContent = fmt(CREDITS);
+const sf = document.getElementById('sectorFilter');
+sf.innerHTML = '<option value="">Tous les secteurs</option>' + SECTORS.map(s=>`<option>${esc(s)}</option>`).join('');
+renderMembers();
+renderHistory();
+renderSummary();
+}catch(e){
+document.getElementById('memberList').innerHTML = '<div class="empty">Impossible de charger les membres.</div>';
+}
 }
 
 (async ()=>{
-const { user } = await initNav();
-if(!user){
-document.getElementById('gateMsg').style.display = '';
-return;
-}
-document.getElementById('dashContent').style.display = '';
-loadMailData();
+renderNavbar();
+let user = null;
+try{ const r = await fetch('/api/auth/session', { credentials:'include' }); user = (await r.json()).user || null; }catch(e){ user = null; }
+if(!user){ document.getElementById('gateMsg').style.display=''; return; }
+document.getElementById('pageContent').style.display='';
+updatePreview();
+loadData();
 })();
 </script>
 </body>
