@@ -7,364 +7,384 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500&family=Sora:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{ --bg:#FFFFFF; --bg-soft:#F3FBF5; --ink:#0E2A1B; --green:#25D366; --green-dark:#128C4A; --orange:#FF8A3D; --gold:#E8A33D; --line:rgba(14,42,27,0.10); --muted:rgba(14,42,27,0.55); --err:#D9534F; }
-*{box-sizing:border-box;} body{margin:0;background:var(--bg);color:var(--ink);font-family:'Sora',sans-serif;-webkit-font-smoothing:antialiased;}
-h1,h2,h3{font-family:'Fraunces',serif;font-weight:600;margin:0;} a{color:inherit;}
-.logo{font-family:'Fraunces',serif;font-style:italic;font-size:22px;letter-spacing:0.3px;text-decoration:none;color:var(--ink);} .logo span{color:var(--green-dark);}
-.btn-fill{background:var(--green);color:#fff;border:none;padding:10px 18px;border-radius:100px;font-weight:700;font-size:14px;cursor:pointer;font-family:'Sora',sans-serif;text-decoration:none;display:inline-block;}
-.avatar-ring{width:54px;height:54px;border-radius:50%;flex-shrink:0;padding:3px;background:conic-gradient(var(--green) 0deg, var(--gold) 120deg, var(--orange) 240deg, var(--green) 360deg);}
-.avatar{width:100%;height:100%;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Fraunces',serif;font-size:19px;border:2px solid #fff;overflow:hidden;}
-.avatar img{width:100%;height:100%;object-fit:cover;}
-.panel{background:#fff;color:var(--ink);border-radius:18px;padding:24px 22px;border:1px solid var(--line);box-shadow:0 2px 14px rgba(14,42,27,0.05);}
-.panel .sub{color:var(--muted);font-size:13px;margin-bottom:20px;}
-.field{margin-bottom:14px;} .field label{display:block;font-size:12px;font-family:'Space Mono',monospace;text-transform:uppercase;letter-spacing:0.5px;color:var(--muted);margin-bottom:6px;}
-.field input,.field select{width:100%;padding:11px 13px;border-radius:10px;border:1.5px solid var(--line);font-family:'Sora',sans-serif;font-size:14.5px;background:#fff;color:var(--ink);}
-.form-actions{display:flex;gap:10px;margin-top:20px;} .btn-primary{flex:1;background:var(--green);color:#fff;border:none;padding:13px;border-radius:10px;font-weight:700;font-size:14.5px;cursor:pointer;font-family:'Sora',sans-serif;} .btn-primary:disabled{opacity:0.6;}
-.btn-ghost{background:transparent;border:1.5px solid var(--line);color:var(--ink);padding:10px 18px;border-radius:10px;font-weight:600;font-size:13.5px;cursor:pointer;font-family:'Sora',sans-serif;}
-.err-msg{font-size:12.5px;color:var(--err);margin-top:4px;display:none;} .err-msg.show{display:block;}
-.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 22px;border-radius:100px;font-size:13.5px;z-index:200;opacity:0;transition:opacity 0.3s;pointer-events:none;max-width:90%;text-align:center;} .toast.show{opacity:1;}
-.gate{padding:80px 20px;text-align:center;color:var(--muted);} .gate h2{color:var(--ink);margin-bottom:10px;}
-.ic-svg{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;flex-shrink:0;} .ic-svg svg{width:100%;height:100%;}
-.fixed-navbar{position:fixed;left:0;right:0;bottom:0;z-index:50;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;align-items:center;gap:2px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -4px 16px rgba(14,42,27,0.06);}
-.fnav-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:6px 10px;border-radius:12px;background:transparent;color:var(--ink);text-decoration:none;font-size:11px;font-weight:600;white-space:nowrap;flex:1;text-align:center;} .fnav-btn:hover{background:var(--bg-soft);} .fnav-btn .ic-svg{width:20px;height:20px;color:var(--green-dark);} body{padding-bottom:74px;}
-.dash-topbar{display:none;padding:14px 18px;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:sticky;top:0;background:#fff;z-index:30;}
-.burger{width:38px;height:38px;border-radius:10px;border:1.5px solid var(--line);background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-direction:column;gap:4px;} .burger span{display:block;width:16px;height:2px;background:var(--ink);border-radius:2px;}
-.dash-shell{display:flex;min-height:100vh;} .sidebar{width:250px;flex-shrink:0;background:var(--bg-soft);border-right:1px solid var(--line);padding:24px 16px;position:sticky;top:0;height:100vh;overflow-y:auto;padding-bottom:90px;} .sidebar .logo{display:block;margin-bottom:30px;}
-.side-section{margin-bottom:22px;} .side-label{font-family:'Space Mono',monospace;font-size:10.5px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);padding:0 12px;margin-bottom:8px;}
-.side-link{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:10px;font-size:14px;font-weight:600;color:var(--ink);text-decoration:none;cursor:pointer;margin-bottom:2px;} .side-link:hover{background:#fff;} .side-link.active{background:var(--green);color:#fff;}
-.more-toggle{width:100%;border:none;background:none;cursor:pointer;} .more-toggle .chevron{width:14px;height:14px;transition:transform .2s;} .more-toggle .chevron svg{width:100%;height:100%;} .more-toggle.open .chevron{transform:rotate(180deg);}
-.more-menu-panel{display:none;padding-left:6px;margin-top:2px;border-left:2px solid var(--line);} .more-menu-panel.open{display:block;} .sub-link{font-size:13px;padding:9px 12px;}
-.sidebar-overlay{display:none;position:fixed;inset:0;background:rgba(14,42,27,0.5);z-index:35;} .sidebar-overlay.open{display:block;} .dash-main{flex:1;min-width:0;}
-.dash-header{padding:36px 28px 8px;} .dash-header .eyebrow{font-family:'Space Mono',monospace;font-size:11px;color:var(--orange);text-transform:uppercase;letter-spacing:2px;font-weight:700;margin-bottom:8px;} .dash-header h1{font-size:28px;}
-.dash-body{padding:0 28px 60px;max-width:640px;} .profile-strip{display:flex;align-items:center;gap:12px;padding:14px 28px;} .strip-name{font-weight:700;font-size:14.5px;} .strip-email{font-size:12px;color:var(--muted);font-family:'Space Mono',monospace;}
-.tab-nav{display:flex;gap:4px;padding:4px 28px 0;border-bottom:1px solid var(--line);margin-bottom:24px;overflow-x:auto;} .tab-btn{background:none;border:none;padding:12px 16px;font-family:'Sora',sans-serif;font-weight:700;font-size:13.5px;color:var(--muted);cursor:pointer;border-bottom:2.5px solid transparent;white-space:nowrap;} .tab-btn.active{color:var(--green-dark);border-bottom-color:var(--green);}
-.tab-content{display:none;} .tab-content.active{display:block;}
-@media(max-width:880px){ .dash-topbar{display:flex;} .sidebar{position:fixed;left:0;top:0;bottom:0;z-index:40;transform:translateX(-100%);transition:transform .25s ease;} .sidebar.open{transform:translateX(0);box-shadow:8px 0 24px rgba(0,0,0,0.15);} .dash-header,.profile-strip,.tab-nav,.dash-body{padding-left:20px;padding-right:20px;} }
+:root{--bg-soft:#F3FBF5;--ink:#0E2A1B;--green:#25D366;--green-dark:#128C4A;--orange:#FF8A3D;--gold:#E8A33D;--line:rgba(14,42,27,.10);--muted:rgba(14,42,27,.58);--err:#D9534F;}
+*{box-sizing:border-box;}
+body{margin:0;background:#F7FAF8;color:var(--ink);font-family:'Sora',sans-serif;-webkit-font-smoothing:antialiased;padding-bottom:74px;}
+h1,h2,h3{font-family:'Fraunces',serif;font-weight:600;margin:0;}
+a{color:inherit;text-decoration:none;}
+.ic{display:inline-flex;width:18px;height:18px;flex-shrink:0;}
+.ic svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+.logo{font-family:'Fraunces',serif;font-style:italic;font-size:22px;color:var(--ink);}
+.logo span{color:var(--green-dark);}
+.shell{display:flex;min-height:100vh;}
+.sidebar{width:248px;flex-shrink:0;background:#fff;border-right:1px solid var(--line);padding:22px 14px;position:sticky;top:0;height:100vh;overflow-y:auto;}
+.sidebar .logo{display:block;padding:0 10px;margin-bottom:26px;}
+.side-label{font:700 10px 'Space Mono',monospace;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);padding:0 12px;margin:18px 0 6px;}
+.side-link{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;font-size:14px;font-weight:600;color:var(--ink);background:none;border:0;width:100%;text-align:left;cursor:pointer;}
+.side-link:hover{background:var(--bg-soft);}
+.side-link.active{background:var(--green);color:#fff;}
+.side-link .ic{color:var(--green-dark);}
+.side-link.active .ic{color:#fff;}
+.main{flex:1;min-width:0;}
+.topbar{display:none;align-items:center;justify-content:space-between;padding:14px 18px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30;}
+.burger{width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;}
+.burger span{width:16px;height:2px;background:var(--ink);border-radius:2px;}
+.overlay{display:none;position:fixed;inset:0;background:rgba(14,42,27,.45);z-index:35;}
+.overlay.open{display:block;}
+.wrap{max-width:900px;padding:24px 28px 40px;}
+.hero{position:relative;border-radius:24px;overflow:hidden;background:#fff;border:1px solid var(--line);}
+.cover{height:130px;background:radial-gradient(420px 180px at 90% 0%,rgba(232,163,61,.55),transparent 60%),linear-gradient(120deg,var(--ink) 0%,var(--green-dark) 60%,var(--green) 100%);}
+.hero-body{padding:0 26px 24px;display:flex;gap:18px;align-items:flex-end;flex-wrap:wrap;margin-top:-46px;}
+.ring{width:96px;height:96px;border-radius:50%;padding:4px;background:conic-gradient(var(--green) 0deg,var(--gold) 120deg,var(--orange) 240deg,var(--green) 360deg);flex-shrink:0;}
+.av{width:100%;height:100%;border-radius:50%;background:var(--ink);color:#fff;border:3px solid #fff;display:flex;align-items:center;justify-content:center;font:600 28px 'Fraunces',serif;}
+.hero-text{flex:1;min-width:200px;padding-bottom:4px;}
+.hero-text h1{font-size:26px;line-height:1.15;}
+.hero-text .biz{font-size:15px;font-weight:600;color:var(--green-dark);margin-top:4px;}
+.hero-text .mail{font:400 12.5px 'Space Mono',monospace;color:var(--muted);margin-top:4px;word-break:break-all;}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;}
+.chip{font:700 10.5px 'Space Mono',monospace;text-transform:uppercase;letter-spacing:.05em;padding:6px 11px;border-radius:100px;background:var(--bg-soft);color:var(--green-dark);}
+.chip.gray{background:#F1F3F2;color:var(--muted);}
+.pill{display:inline-flex;align-items:center;gap:7px;background:var(--bg-soft);color:var(--green-dark);font-weight:700;font-size:12px;padding:7px 12px;border-radius:100px;}
+.pill i{width:7px;height:7px;border-radius:50%;background:var(--green);}
+.tabs{display:flex;gap:6px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:5px;margin:22px 0 16px;}
+.tab{flex:1;padding:10px 8px;border:0;background:none;border-radius:10px;font:600 13.5px 'Sora',sans-serif;color:var(--muted);cursor:pointer;}
+.tab.active{background:var(--ink);color:#fff;}
+.panel{display:none;}
+.panel.active{display:block;}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px;}
+.card h2{font-size:19px;margin-bottom:4px;}
+.card .sub{font-size:13px;color:var(--muted);margin-bottom:18px;}
+.grid2{display:grid;grid-template-columns:1fr;gap:0 14px;}
+@media(min-width:620px){.grid2{grid-template-columns:1fr 1fr;}}
+.field{margin-bottom:14px;}
+.field label{display:block;font:700 10.5px 'Space Mono',monospace;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:6px;}
+.field input,.field select{width:100%;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);font:400 14.5px 'Sora',sans-serif;background:#fff;color:var(--ink);}
+.field input:focus,.field select:focus{outline:none;border-color:var(--green);}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;border-radius:100px;font:600 14px 'Sora',sans-serif;border:1.5px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;}
+.btn:hover{border-color:var(--green);}
+.btn:disabled{opacity:.6;cursor:not-allowed;}
+.btn-fill{background:var(--green);border-color:var(--green);color:#fff;}
+.btn-fill:hover{background:var(--green-dark);border-color:var(--green-dark);}
+.btn-danger{color:var(--err);border-color:#F3C5C2;background:#FDF3F2;}
+.actions{display:flex;justify-content:flex-end;gap:10px;margin-top:8px;flex-wrap:wrap;}
+.err{color:var(--err);font-size:12.5px;margin:6px 0 0;display:none;}
+.err.show{display:block;}
+.kv{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid var(--line);font-size:14px;gap:12px;}
+.kv:last-child{border-bottom:0;}
+.kv small{color:var(--muted);font-size:12.5px;}
+.kv b{font-weight:600;text-align:right;word-break:break-all;}
+.danger-zone{margin-top:18px;border:1.5px dashed #F3C5C2;border-radius:18px;padding:22px;background:#FFFBFA;}
+.danger-zone h3{font-size:17px;color:var(--err);margin-bottom:4px;}
+.danger-zone p{font-size:13px;color:var(--muted);margin:0 0 14px;}
+.modal-ov{position:fixed;inset:0;background:rgba(14,42,27,.55);display:none;align-items:center;justify-content:center;z-index:100;padding:20px;}
+.modal-ov.open{display:flex;}
+.modal{background:#fff;border-radius:20px;padding:26px;max-width:420px;width:100%;}
+.modal h2{font-size:20px;margin-bottom:8px;}
+.modal p{font-size:14px;color:var(--muted);margin:0 0 18px;line-height:1.5;}
+.toast{position:fixed;bottom:86px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 22px;border-radius:100px;font-size:13.5px;z-index:200;opacity:0;transition:opacity .3s;pointer-events:none;max-width:90%;text-align:center;}
+.toast.show{opacity:1;}
+.gate{padding:90px 20px;text-align:center;color:var(--muted);}
+.gate h2{color:var(--ink);margin-bottom:10px;}
+.fixed-navbar{position:fixed;left:0;right:0;bottom:0;z-index:50;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;align-items:center;gap:2px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -4px 16px rgba(14,42,27,.06);}
+.fnav-btn{display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 10px;border-radius:12px;color:var(--ink);font:600 11px 'Sora',sans-serif;flex:1;text-align:center;}
+.fnav-btn svg{width:20px;height:20px;stroke:var(--green-dark);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+@media(max-width:880px){
+.topbar{display:flex;}
+.sidebar{position:fixed;left:0;top:0;bottom:0;z-index:40;transform:translateX(-100%);transition:transform .25s ease;}
+.sidebar.open{transform:translateX(0);box-shadow:8px 0 24px rgba(0,0,0,.15);}
+.wrap{padding:18px 16px 40px;}
+}
 </style>
 </head>
 <body>
-<div class="dash-topbar"><button class="burger" onclick="toggleSidebar()"><span></span><span></span><span></span></button><a class="logo" href="index" style="font-size:19px;">Kon<span>tak</span></a><div style="width:38px;"></div></div>
-<div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
-<nav class="fixed-navbar" id="fixedNavbar"></nav>
-<div class="dash-shell">
+
+<div class="topbar">
+<button class="burger" onclick="toggleSidebar()" aria-label="Menu"><span></span><span></span><span></span></button>
+<a class="logo" href="index.html" style="font-size:19px;">Kon<span>tak</span></a>
+<span style="width:38px;"></span>
+</div>
+<div class="overlay" id="overlay" onclick="closeSidebar()"></div>
+
+<div class="shell">
 <aside class="sidebar" id="sidebar">
-<a class="logo" href="index">Kon<span>tak</span></a>
-<div class="side-section">
-<div class="side-label">Mon compte</div>
-<a class="side-link" href="dashboard"><span class="ic-svg" id="icOverview"></span> Vue d'ensemble</a>
-<a class="side-link active" href="profile"><span class="ic-svg" id="icProfile"></span> Mon profil</a>
-</div>
-<div class="side-section">
-<div class="side-label">Naviguer</div>
-<a class="side-link" href="annuaire"><span class="ic-svg" id="icAnnuaire"></span> Annuaire</a>
-<a class="side-link" href="mail"><span class="ic-svg" id="icMail2"></span> Campagnes mail</a>
-</div>
-<div class="side-section">
-<button class="side-link more-toggle" id="moreMenuToggle" onclick="toggleMoreMenu()"><span class="ic-svg" id="icMore"></span> Plus <span class="ic-svg chevron" id="icChevron" style="margin-left:auto;"></span></button>
-<div class="more-menu-panel" id="moreMenuPanel">
-<a class="side-link sub-link" href="abonnement"><span class="ic-svg" id="icWallet"></span> Crédits & Abonnement</a>
-<a class="side-link sub-link" href="support"><span class="ic-svg" id="icSupport"></span> Support</a>
-<a class="side-link sub-link" href="faq"><span class="ic-svg" id="icFaq"></span> FAQ</a>
-<a class="side-link sub-link" href="parrainage"><span class="ic-svg" id="icReferral"></span> Parrainage</a>
-<a class="side-link sub-link" href="reseau"><span class="ic-svg" id="icNetwork"></span> Réseau</a>
-<a class="side-link sub-link" href="gain"><span class="ic-svg" id="icGain"></span> Gains</a>
-<a class="side-link sub-link" href="conditions"><span class="ic-svg" id="icConditions"></span> Conditions</a>
-<a class="side-link sub-link" href="politique"><span class="ic-svg" id="icPolitique"></span> Politique</a>
-</div>
-</div>
-<div class="side-section">
+<a class="logo" href="index.html">Kon<span>tak</span></a>
+<div class="side-label">Mon espace</div>
+<a class="side-link" href="dashboard.html"><span class="ic" data-i="home"></span> Tableau de bord</a>
+<a class="side-link active" href="profile.html"><span class="ic" data-i="user"></span> Ma fiche</a>
+<div class="side-label">Découvrir</div>
+<a class="side-link" href="annuaire.html"><span class="ic" data-i="grid"></span> Annuaire</a>
+<a class="side-link" href="business.html"><span class="ic" data-i="message"></span> Groupes WhatsApp</a>
+<a class="side-link" href="cagnotte.html"><span class="ic" data-i="gift"></span> Cagnotte</a>
+<div class="side-label">Développer</div>
+<a class="side-link" href="mail.html"><span class="ic" data-i="mail"></span> Campagnes mail</a>
+<a class="side-link" href="parrainage.html"><span class="ic" data-i="referral"></span> Parrainage</a>
+<a class="side-link" href="gain.html"><span class="ic" data-i="gain"></span> Gains</a>
+<a class="side-link" href="abonnement.html"><span class="ic" data-i="wallet"></span> Crédits & abonnement</a>
+<div class="side-label">Aide</div>
+<a class="side-link" href="support.html"><span class="ic" data-i="support"></span> Support</a>
+<a class="side-link" href="faq.html"><span class="ic" data-i="faq"></span> FAQ</a>
+<a class="side-link" href="conditions.html"><span class="ic" data-i="doc"></span> Conditions</a>
 <div class="side-label">Session</div>
-<a class="side-link" href="#" data-action="logout"><span class="ic-svg" id="icLogout"></span> Déconnexion</a>
-</div>
+<button class="side-link" data-action="logout"><span class="ic" data-i="logout"></span> Déconnexion</button>
 </aside>
-<main class="dash-main">
+
+<main class="main">
 <div id="gateMsg" class="gate" style="display:none;">
 <h2>Connexion requise</h2>
-<p>Tu dois être connecté pour accéder à ton profil.</p>
+<p>Connecte-toi pour voir ta fiche.</p>
 <br>
-<a class="btn-fill" href="connexion">Se connecter</a>
+<a class="btn btn-fill" href="connexion.html">Se connecter</a>
 </div>
-<div id="completeContent" style="display:none;">
-<div class="dash-header">
-<div class="eyebrow">Dernière étape</div>
-<h1>Complète ta fiche</h1>
-</div>
-<div class="dash-body">
-<div class="panel">
-<div class="sub">Ton compte existe mais aucune fiche n'y est associée. Remplis ces informations pour apparaître dans l'annuaire.</div>
-<form id="completeForm">
-<div class="field"><label>Nom complet</label><input type="text" id="c-name" required></div>
-<div class="field"><label>Numéro WhatsApp</label><input type="tel" id="c-phone" required></div>
-<div class="field"><label>Pays</label><input type="text" id="c-country" required></div>
-<div class="field"><label>Ville</label><input type="text" id="c-city" required></div>
-<div class="field"><label>Nom du business</label><input type="text" id="c-business" required></div>
-<div class="field"><label>Secteur d'activité</label><select id="c-sector" required></select></div>
-<div class="err-msg" id="errComplete"></div>
-<div class="form-actions"><button type="submit" class="btn-primary" id="completeSaveBtn">Créer ma fiche</button></div>
-</form>
+
+<div id="pageContent" class="wrap" style="display:none;">
+<section class="hero">
+<div class="cover"></div>
+<div class="hero-body">
+<div class="ring"><div class="av" id="avatar">--</div></div>
+<div class="hero-text">
+<h1 id="heroName">Mon profil</h1>
+<div class="biz" id="heroBiz">—</div>
+<div class="mail" id="heroMail">—</div>
+<div class="chips">
+<span class="chip" id="chipSector">—</span>
+<span class="chip gray" id="chipCity">—</span>
 </div>
 </div>
+<span class="pill" id="statusPill"><i></i> Fiche publiée</span>
 </div>
-<div id="dashContent" style="display:none;">
-<div class="dash-header" style="padding-bottom:0;">
-<div class="eyebrow">Réglages du compte</div>
-<h1 id="dashGreeting">Mon profil</h1>
+</section>
+
+<div class="tabs">
+<button class="tab active" data-tab="info">Informations</button>
+<button class="tab" data-tab="security">Sécurité</button>
+<button class="tab" data-tab="account">Compte</button>
 </div>
-<div class="profile-strip">
-<div class="avatar-ring" style="width:44px;height:44px;"><div class="avatar" id="dashAvatar" style="font-size:15px;">--</div></div>
-<div>
-<div class="strip-name" id="dashBusiness">—</div>
-<div class="strip-email" id="stripEmail">—</div>
-</div>
-</div>
-<div class="tab-nav">
-<button class="tab-btn active" data-tab="tab-info" onclick="switchTab('tab-info')">Informations</button>
-<button class="tab-btn" data-tab="tab-security" onclick="switchTab('tab-security')">Sécurité</button>
-<button class="tab-btn" data-tab="tab-account" onclick="switchTab('tab-account')">Compte</button>
-</div>
-<div class="dash-body">
-<div class="tab-content active" id="tab-info">
-<div class="panel">
-<h3 style="margin-bottom:4px;">Informations du profil</h3>
+
+<section class="panel active" id="panel-info">
+<div class="card">
+<h2 id="infoTitle">Informations de la fiche</h2>
 <div class="sub">Ces informations sont visibles dans l'annuaire public.</div>
-
-<div class="panel" style="margin-bottom:20px; background:var(--bg-soft); border: 2px solid var(--gold);">
-  <h3 style="margin-bottom:4px;">⭐ Booster ma fiche</h3>
-  <p class="sub" style="margin-bottom:12px;">Apparais en haut de l'annuaire pendant 7 jours avec un badge "En vedette".</p>
-  <button type="button" class="btn-primary" onclick="buyBoost()" style="width:100%; background: var(--gold); color: var(--ink);">Booster pour 500 crédits</button>
+<form id="infoForm">
+<div class="grid2">
+<div class="field"><label>Nom complet</label><input id="f-name" required></div>
+<div class="field"><label>Numéro WhatsApp</label><input id="f-phone" type="tel" required></div>
+<div class="field"><label>Pays</label><input id="f-country" required></div>
+<div class="field"><label>Ville</label><input id="f-city" required></div>
+<div class="field"><label>Nom du business</label><input id="f-business" required></div>
+<div class="field"><label>Secteur d'activité</label><select id="f-sector" required></select></div>
 </div>
-
-<div class="field" style="text-align:center; margin-bottom:24px;">
-  <div class="avatar-ring" style="width:90px;height:90px;margin:0 auto 12px;">
-    <div class="avatar" id="avatarPreview" style="font-size:28px;">--</div>
-  </div>
-  <input type="file" id="avatarInput" accept="image/jpeg,image/png,image/webp" style="display:none;">
-  <button type="button" class="btn-ghost" onclick="document.getElementById('avatarInput').click()">📷 Changer ma photo</button>
-</div>
-
-<form id="dashForm">
-<div class="field"><label>Nom complet</label><input type="text" id="d-name" required></div>
-<div class="field"><label>Numéro WhatsApp</label><input type="tel" id="d-phone" required></div>
-<div class="field"><label>Pays</label><input type="text" id="d-country" required></div>
-<div class="field"><label>Ville</label><input type="text" id="d-city" required></div>
-<div class="field"><label>Nom du business</label><input type="text" id="d-business" required></div>
-<div class="field"><label>Secteur d'activité</label><select id="d-sector" required></select></div>
-<div class="err-msg" id="errDash"></div>
-<div class="form-actions">
-<button type="button" class="btn-ghost" onclick="deleteMyProfile()">Supprimer ma fiche</button>
-<button type="submit" class="btn-primary" id="dashSaveBtn">Enregistrer</button>
-</div>
+<div class="err" id="errInfo"></div>
+<div class="actions"><button type="submit" class="btn btn-fill" id="saveInfoBtn">Enregistrer</button></div>
 </form>
 </div>
-</div>
-<div class="tab-content" id="tab-security">
-<div class="panel">
-<h3 style="margin-bottom:4px;">Sécurité</h3>
-<div class="sub">Modifie le mot de passe de ton compte.</div>
+</section>
+
+<section class="panel" id="panel-security">
+<div class="card">
+<h2>Mot de passe</h2>
+<div class="sub">Choisis un mot de passe d'au moins 6 caractères.</div>
 <form id="pwForm">
-<div class="field"><label>Nouveau mot de passe</label><input type="password" id="pw-new" required placeholder="Minimum 6 caractères"></div>
-<div class="field"><label>Répéter le mot de passe</label><input type="password" id="pw-confirm" required></div>
-<div class="err-msg" id="errPw"></div>
-<div class="form-actions"><button type="submit" class="btn-primary" id="pwSaveBtn">Mettre à jour le mot de passe</button></div>
+<div class="field"><label>Nouveau mot de passe</label><input type="password" id="pw1" required></div>
+<div class="field"><label>Répéter le mot de passe</label><input type="password" id="pw2" required></div>
+<div class="err" id="errPw"></div>
+<div class="actions"><button type="submit" class="btn btn-fill" id="pwBtn">Mettre à jour</button></div>
 </form>
 </div>
-</div>
-<div class="tab-content" id="tab-account">
-<div class="panel">
-<h3 style="margin-bottom:4px;">Mon compte</h3>
+</section>
+
+<section class="panel" id="panel-account">
+<div class="card">
+<h2>Mon compte</h2>
 <div class="sub">Informations liées à ta connexion.</div>
-<div class="field"><label>Adresse email</label><input type="email" id="acc-email" disabled style="opacity:0.65;"></div>
-<div class="field"><label>Membre depuis</label><input type="text" id="acc-since" disabled style="opacity:0.65;"></div>
+<div class="kv"><small>Email</small><b id="acEmail">—</b></div>
+<div class="kv"><small>Code de parrainage</small><b id="acCode">—</b></div>
+<div class="kv"><small>Membre depuis</small><b id="acSince">—</b></div>
 </div>
+<div class="danger-zone">
+<h3>Supprimer ma fiche</h3>
+<p>Ta fiche disparaît de l'annuaire. Ton compte de connexion est conservé.</p>
+<button class="btn btn-danger" onclick="openDelete()">Supprimer ma fiche</button>
 </div>
-</div>
+</section>
 </div>
 </main>
 </div>
+
+<div class="modal-ov" id="deleteOv">
+<div class="modal">
+<h2>Supprimer ta fiche ?</h2>
+<p>Cette action est définitive. Tu ne seras plus visible dans l'annuaire.</p>
+<div class="actions">
+<button class="btn" onclick="closeDelete()">Annuler</button>
+<button class="btn btn-danger" id="confirmDeleteBtn" onclick="confirmDelete()">Supprimer</button>
+</div>
+</div>
+</div>
+
+<nav class="fixed-navbar" id="fixedNavbar"></nav>
 <div class="toast" id="toast"></div>
 
 <script>
 const SECTORS = ['Commerce','Mode & beauté','Restauration','Services','Tech & digital','Immobilier','Éducation','Autre'];
-function initials(name){ return (name||'').trim().split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase(); }
-function escapeHtml(s){ const d = document.createElement('div'); d.textContent = s || ''; return d.innerHTML; }
-function showToast(msg){ let t = document.getElementById('toast'); if(!t){ t = document.createElement('div'); t.id = 'toast'; t.className = 'toast'; document.body.appendChild(t); } t.textContent = msg; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'), 3200); }
-function showErr(id,msg){ const e=document.getElementById(id); if(!e) return; e.textContent=msg; e.classList.add('show'); }
-function hideErr(id){ const e=document.getElementById(id); if(e) e.classList.remove('show'); }
-
-let CURRENT_USER = null;
-let CURRENT_PROFILE = null;
-
-async function initNav(){
-  try{
-    const res = await fetch('/api/auth/session', { credentials: 'include' });
-    const data = await res.json();
-    CURRENT_USER = data.user || null;
-    CURRENT_PROFILE = CURRENT_USER ? CURRENT_USER.profile : null;
-  }catch(e){ CURRENT_USER = null; CURRENT_PROFILE = null; }
-  const isAdmin = !!(CURRENT_USER && CURRENT_USER.isAdmin);
-  document.querySelectorAll('[data-auth="guest"]').forEach(el=> el.style.display = CURRENT_USER ? 'none' : '');
-  document.querySelectorAll('[data-auth="user"]').forEach(el=> el.style.display = CURRENT_USER ? '' : 'none');
-  document.querySelectorAll('[data-auth="admin"]').forEach(el=> el.style.display = isAdmin ? '' : 'none');
-  return { user: CURRENT_USER, profile: CURRENT_PROFILE, isAdmin };
-}
-
-async function logout(){ await fetch('/api/auth/session', { method: 'DELETE', credentials: 'include' }); window.location.href = 'index'; }
-document.addEventListener('click', (e)=>{ if(e.target && e.target.matches('[data-action="logout"]')){ e.preventDefault(); logout(); } });
-
 const ICONS = {
-  grid: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>',
-  logout: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>',
-  home: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7"/><path d="M9 22V12h6v10"/></svg>',
-  user: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>',
-  mail: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>',
-  support: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.2"/><path d="m5.2 5.2 3.3 3.3M18.8 5.2l-3.3 3.3M5.2 18.8l3.3-3.3M18.8 18.8l-3.3-3.3"/></svg>',
-  faq: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 4.9.8c0 1.7-2.4 2-2.4 3.7"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>',
-  referral: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="3"/><path d="M2 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><circle cx="17.5" cy="8.5" r="2.3"/><path d="M15.2 14.6c2.6.2 4.8 2.2 4.8 5.4"/></svg>',
-  network: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M8.2 7.3 10.5 16M15.8 7.3 13.5 16M8.3 6h7.4"/></svg>',
-  gain: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 17 9 11 13 15 21 7"/><polyline points="15 7 21 7 21 13"/></svg>',
-  document: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l5 5v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v5h5"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="15" y2="17"/></svg>',
-  shield: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 5v6c0 5 3.4 8.7 8 11 4.6-2.3 8-6 8-11V5l-8-3Z"/></svg>',
-  wallet: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h13a1 1 0 0 1 1 1v3"/><path d="M3 7v11a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-6a1 1 0 0 0-1-1h-5a2 2 0 0 0 0 4h5.5"/></svg>',
-  menu: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>',
-  chevronDown: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>'
+home:'<path d="m3 9 9-7 9 7"/><path d="M9 22V12h6v10"/>',
+user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',
+grid:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
+message:'<path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 8.4 8.4 0 0 1-4-1L3 20l1-4.5A8.4 8.4 0 0 1 3 11.5 8.5 8.5 0 0 1 11.5 3 8.5 8.5 0 0 1 21 11.5z"/>',
+gift:'<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/>',
+mail:'<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/>',
+referral:'<circle cx="8" cy="8" r="3"/><path d="M2 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><circle cx="17.5" cy="8.5" r="2.3"/><path d="M15.2 14.6c2.6.2 4.8 2.2 4.8 5.4"/>',
+gain:'<polyline points="3 17 9 11 13 15 21 7"/><polyline points="15 7 21 7 21 13"/>',
+wallet:'<path d="M3 7a2 2 0 0 1 2-2h13a1 1 0 0 1 1 1v3"/><path d="M3 7v11a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-6a1 1 0 0 0-1-1h-5a2 2 0 0 0 0 4h5.5"/>',
+support:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.2"/>',
+faq:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 4.9.8c0 1.7-2.4 2-2.4 3.7"/><line x1="12" y1="17" x2="12.01" y2="17"/>',
+doc:'<path d="M7 3h7l5 5v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v5h5"/>',
+logout:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/>'
 };
-function icon(key, cls){ return `<span class="ic-svg ${cls||''}">${ICONS[key] || ICONS.grid}</span>`; }
+function svg(k){ return `<svg viewBox="0 0 24 24">${ICONS[k]||''}</svg>`; }
+document.querySelectorAll('[data-i]').forEach(el=> el.innerHTML = svg(el.dataset.i));
 
-async function loadNavItems(){ try{ const res = await fetch('/api/nav-items'); if(!res.ok) throw new Error(); const data = await res.json(); return data.items || []; }catch(e){ return []; } }
-function toggleSidebar(){ document.getElementById('sidebar').classList.toggle('open'); document.getElementById('sidebarOverlay').classList.toggle('open'); }
-function closeSidebar(){ document.getElementById('sidebar').classList.remove('open'); document.getElementById('sidebarOverlay').classList.remove('open'); }
-document.getElementById('icOverview').innerHTML = ICONS.home;
-document.getElementById('icProfile').innerHTML = ICONS.user;
-document.getElementById('icAnnuaire').innerHTML = ICONS.grid;
-document.getElementById('icMail2').innerHTML = ICONS.mail;
-document.getElementById('icWallet').innerHTML = ICONS.wallet;
-document.getElementById('icSupport').innerHTML = ICONS.support;
-document.getElementById('icFaq').innerHTML = ICONS.faq;
-document.getElementById('icReferral').innerHTML = ICONS.referral;
-document.getElementById('icNetwork').innerHTML = ICONS.network;
-document.getElementById('icGain').innerHTML = ICONS.gain;
-document.getElementById('icConditions').innerHTML = ICONS.document;
-document.getElementById('icPolitique').innerHTML = ICONS.shield;
-document.getElementById('icMore').innerHTML = ICONS.menu;
-document.getElementById('icChevron').innerHTML = ICONS.chevronDown;
-function toggleMoreMenu(){ document.getElementById('moreMenuPanel').classList.toggle('open'); document.getElementById('moreMenuToggle').classList.toggle('open'); }
-document.getElementById('icLogout').innerHTML = ICONS.logout;
+function esc(s){ const d=document.createElement('div'); d.textContent=s??''; return d.innerHTML; }
+function initials(s){ return (s||'').trim().split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase(); }
+function toast(m){ const t=document.getElementById('toast'); t.textContent=m; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),3000); }
+function showErr(id,m){ const e=document.getElementById(id); e.textContent=m; e.classList.add('show'); }
+function hideErr(id){ document.getElementById(id).classList.remove('show'); }
+function toggleSidebar(){ document.getElementById('sidebar').classList.toggle('open'); document.getElementById('overlay').classList.toggle('open'); }
+function closeSidebar(){ document.getElementById('sidebar').classList.remove('open'); document.getElementById('overlay').classList.remove('open'); }
 
-async function renderFixedNavbar(){
-  const items = await loadNavItems();
-  const bar = document.getElementById('fixedNavbar');
-  if(items.length===0){ bar.style.display='none'; return; }
-  bar.innerHTML = items.map(it=>`<a class="fnav-btn" href="${escapeHtml(it.url)}">${icon(it.icon)}<span>${escapeHtml(it.label)}</span></a>`).join('');
-}
-renderFixedNavbar();
-document.getElementById('d-sector').innerHTML = SECTORS.map(s=>`<option>${s}</option>`).join('');
-document.getElementById('c-sector').innerHTML = SECTORS.map(s=>`<option>${s}</option>`).join('');
+document.querySelectorAll('.tab').forEach(t=> t.addEventListener('click', ()=>{
+document.querySelectorAll('.tab').forEach(x=> x.classList.toggle('active', x===t));
+document.querySelectorAll('.panel').forEach(p=> p.classList.toggle('active', p.id==='panel-'+t.dataset.tab));
+}));
 
-function switchTab(id){
-  document.querySelectorAll('.tab-btn').forEach(b=> b.classList.toggle('active', b.dataset.tab===id));
-  document.querySelectorAll('.tab-content').forEach(c=> c.classList.toggle('active', c.id===id));
-}
-
-function fillDashboard(p){
-  try {
-    document.getElementById('dashGreeting').textContent = 'Bonjour ' + (p.nom || '');
-    document.getElementById('dashAvatar').textContent = initials(p.business || p.nom);
-    document.getElementById('dashBusiness').textContent = p.business || p.nom || '—';
-    document.getElementById('stripEmail').textContent = (CURRENT_USER && CURRENT_USER.email) || p.email || '—';
-    if(p.created_at){ const d = new Date(p.created_at); document.getElementById('acc-since').value = d.toLocaleDateString('fr-FR', {day:'numeric', month:'long', year:'numeric'}); }
-    document.getElementById('acc-email').value = (CURRENT_USER && CURRENT_USER.email) || p.email || '';
-    document.getElementById('d-name').value = p.nom || '';
-    document.getElementById('d-phone').value = p.whatsapp || '';
-    document.getElementById('d-country').value = p.pays || '';
-    document.getElementById('d-city').value = p.ville || '';
-    document.getElementById('d-business').value = p.business || '';
-    document.getElementById('d-sector').value = p.secteur || '';
-
-    const preview = document.getElementById('avatarPreview');
-    if (preview) {
-      if (p.avatar_url) preview.innerHTML = '<img src="' + p.avatar_url + '" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">';
-      else preview.textContent = initials(p.business || p.nom);
-    }
-  } catch(e) { console.error('Erreur fillDashboard:', e); }
-}
-
-document.getElementById('avatarInput').addEventListener('change', async (e) => {
-  const file = e.target.files[0];
-  if (!file) return;
-  if (file.size > 5 * 1024 * 1024) { showToast('Image trop lourde (max 5 Mo).'); return; }
-  const reader = new FileReader();
-  reader.onload = (ev) => { document.getElementById('avatarPreview').innerHTML = `<img src="${ev.target.result}" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">`; };
-  reader.readAsDataURL(file);
-  const base64 = await new Promise((resolve) => { const r = new FileReader(); r.onload = () => resolve(r.result); r.readAsDataURL(file); });
-  try {
-    const res = await fetch('/api/profiles?action=upload-avatar', { method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'include', body: JSON.stringify({ base64Image: base64, mimeType: file.type }) });
-    const data = await res.json();
-    if (!res.ok) throw new Error(data.error || "Erreur d'upload.");
-    if (CURRENT_PROFILE) CURRENT_PROFILE.avatar_url = data.avatar_url;
-    showToast('Photo mise à jour ✓');
-  } catch (err) { showToast('Erreur : ' + err.message); }
+document.addEventListener('click', async (e)=>{
+const b = e.target.closest('[data-action="logout"]');
+if(!b) return;
+await fetch('/api/auth/session', { method:'DELETE', credentials:'include' });
+window.location.href = 'index.html';
 });
 
-async function buyBoost() {
-  if (!confirm("Dépenser 500 crédits pour booster ta fiche 7 jours ?")) return;
-  try {
-    const res = await fetch('/api/profiles?action=buy-boost', { method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'include', body: JSON.stringify({ credits: 500, days: 7 }) });
-    const data = await res.json();
-    if (!res.ok) throw new Error(data.error || "Erreur lors de l'achat.");
-    showToast('Fiche boostée pour 7 jours ! ⭐');
-    setTimeout(() => window.location.reload(), 1500);
-  } catch (err) { showToast('Erreur : ' + err.message); }
+let PROFILE = null;
+
+function fillSectors(){
+document.getElementById('f-sector').innerHTML = SECTORS.map(s=>`<option>${s}</option>`).join('');
 }
+
+function fillView(p, email){
+document.getElementById('avatar').textContent = initials(p.business || p.nom) || '--';
+document.getElementById('heroName').textContent = p.nom || 'Mon profil';
+document.getElementById('heroBiz').textContent = p.business || '—';
+document.getElementById('heroMail').textContent = email || '—';
+document.getElementById('chipSector').textContent = p.secteur || '—';
+document.getElementById('chipCity').textContent = [p.ville, p.pays].filter(Boolean).join(', ') || '—';
+document.getElementById('f-name').value = p.nom || '';
+document.getElementById('f-phone').value = p.whatsapp || '';
+document.getElementById('f-country').value = p.pays || '';
+document.getElementById('f-city').value = p.ville || '';
+document.getElementById('f-business').value = p.business || '';
+document.getElementById('f-sector').value = p.secteur || SECTORS[0];
+document.getElementById('acEmail').textContent = email || '—';
+document.getElementById('acCode').textContent = p.referral_code || '—';
+document.getElementById('acSince').textContent = p.created_at ? new Date(p.created_at).toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'}) : '—';
+}
+
+function setNoProfileMode(){
+document.getElementById('infoTitle').textContent = 'Crée ta fiche';
+document.getElementById('saveInfoBtn').textContent = 'Créer ma fiche';
+document.getElementById('statusPill').style.display = 'none';
+}
+
+document.getElementById('infoForm').addEventListener('submit', async (e)=>{
+e.preventDefault();
+hideErr('errInfo');
+const payload = {
+nom: document.getElementById('f-name').value.trim(),
+whatsapp: document.getElementById('f-phone').value.trim(),
+pays: document.getElementById('f-country').value.trim(),
+ville: document.getElementById('f-city').value.trim(),
+business: document.getElementById('f-business').value.trim(),
+secteur: document.getElementById('f-sector').value
+};
+const btn = document.getElementById('saveInfoBtn');
+btn.disabled = true;
+try{
+const r = await fetch('/api/profiles', { method: PROFILE ? 'PATCH' : 'POST', headers:{'Content-Type':'application/json'}, credentials:'include', body: JSON.stringify(payload) });
+const d = await r.json();
+if(!r.ok) throw new Error(d.error || "Erreur lors de l'enregistrement.");
+toast(PROFILE ? 'Profil mis à jour ✓' : 'Fiche créée ✓');
+setTimeout(()=> window.location.reload(), 900);
+}catch(err){
+showErr('errInfo', err.message);
+}finally{
+btn.disabled = false;
+}
+});
 
 document.getElementById('pwForm').addEventListener('submit', async (e)=>{
-  e.preventDefault();
-  const pw = document.getElementById('pw-new').value; const pw2 = document.getElementById('pw-confirm').value;
-  if(pw.length < 6){ showErr('errPw','Le mot de passe doit contenir au moins 6 caractères.'); return; }
-  if(pw !== pw2){ showErr('errPw','Les mots de passe ne correspondent pas.'); return; }
-  hideErr('errPw'); const btn = document.getElementById('pwSaveBtn'); btn.disabled = true; btn.textContent = 'Mise à jour…';
-  try{
-    const res = await fetch('/api/profiles', {method: 'PUT', headers: { 'Content-Type': 'application/json' }, credentials: 'include', body: JSON.stringify({ password: pw })});
-    const data = await res.json(); if(!res.ok) throw new Error(data.error || "Erreur.");
-    document.getElementById('pwForm').reset(); showToast('Mot de passe mis à jour ✓');
-  }catch(err){ showErr('errPw', err.message); }
-  finally{ btn.disabled = false; btn.textContent = 'Mettre à jour le mot de passe'; }
+e.preventDefault();
+hideErr('errPw');
+const p1 = document.getElementById('pw1').value;
+const p2 = document.getElementById('pw2').value;
+if(p1.length < 6) return showErr('errPw','Le mot de passe doit contenir au moins 6 caractères.');
+if(p1 !== p2) return showErr('errPw','Les mots de passe ne correspondent pas.');
+const btn = document.getElementById('pwBtn');
+btn.disabled = true;
+try{
+const r = await fetch('/api/profiles', { method:'PUT', headers:{'Content-Type':'application/json'}, credentials:'include', body: JSON.stringify({ password: p1 }) });
+const d = await r.json();
+if(!r.ok) throw new Error(d.error || 'Erreur lors de la mise à jour.');
+e.target.reset();
+toast('Mot de passe mis à jour ✓');
+}catch(err){
+showErr('errPw', err.message);
+}finally{
+btn.disabled = false;
+}
 });
 
-document.getElementById('dashForm').addEventListener('submit', async (e)=>{
-  e.preventDefault(); const btn = document.getElementById('dashSaveBtn'); btn.disabled = true; btn.textContent = 'Enregistrement…';
-  const updated = { nom: document.getElementById('d-name').value.trim(), whatsapp: document.getElementById('d-phone').value.trim(), pays: document.getElementById('d-country').value.trim(), ville: document.getElementById('d-city').value.trim(), business: document.getElementById('d-business').value.trim(), secteur: document.getElementById('d-sector').value };
-  try{
-    const res = await fetch('/api/profiles', {method: 'PATCH', headers: { 'Content-Type': 'application/json' }, credentials: 'include', body: JSON.stringify(updated) });
-    const data = await res.json(); if(!res.ok) throw new Error(data.error || "Erreur.");
-    hideErr('errDash'); CURRENT_PROFILE = {...CURRENT_PROFILE, ...updated}; fillDashboard(CURRENT_PROFILE); showToast('Profil mis à jour ✓');
-  }catch(err){ showErr('errDash', err.message); }
-  finally{ btn.disabled = false; btn.textContent = 'Enregistrer'; }
-});
-
-async function deleteMyProfile(){
-  if(!confirm("Supprimer définitivement ta fiche de l'annuaire ?")) return;
-  try{
-    const res = await fetch('/api/profiles', { method: 'DELETE', credentials: 'include' }); const data = await res.json(); if(!res.ok) throw new Error(data.error || "Erreur.");
-    showToast('Fiche supprimée'); await fetch('/api/auth/session', { method: 'DELETE', credentials: 'include' }); window.location.href = 'index';
-  }catch(err){ showErr('errDash', err.message); }
+function openDelete(){ document.getElementById('deleteOv').classList.add('open'); }
+function closeDelete(){ document.getElementById('deleteOv').classList.remove('open'); }
+document.getElementById('deleteOv').addEventListener('click', e=>{ if(e.target.id==='deleteOv') closeDelete(); });
+async function confirmDelete(){
+const btn = document.getElementById('confirmDeleteBtn');
+btn.disabled = true;
+try{
+const r = await fetch('/api/profiles', { method:'DELETE', credentials:'include' });
+const d = await r.json();
+if(!r.ok) throw new Error(d.error || 'Erreur lors de la suppression.');
+await fetch('/api/auth/session', { method:'DELETE', credentials:'include' });
+window.location.href = 'index.html';
+}catch(err){
+toast(err.message);
+btn.disabled = false;
+}
 }
 
-document.getElementById('completeForm').addEventListener('submit', async (e)=>{
-  e.preventDefault(); const btn = document.getElementById('completeSaveBtn'); btn.disabled = true; btn.textContent = 'Création…';
-  const payload = { nom: document.getElementById('c-name').value.trim(), whatsapp: document.getElementById('c-phone').value.trim(), pays: document.getElementById('c-country').value.trim(), ville: document.getElementById('c-city').value.trim(), business: document.getElementById('c-business').value.trim(), secteur: document.getElementById('c-sector').value };
-  try{
-    const res = await fetch('/api/profiles', {method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'include', body: JSON.stringify(payload) });
-    const data = await res.json(); if(!res.ok) throw new Error(data.error || "Erreur.");
-    hideErr('errComplete'); CURRENT_PROFILE = data.profile; document.getElementById('completeContent').style.display = 'none'; document.getElementById('dashContent').style.display = ''; fillDashboard(data.profile); showToast('Fiche créée ✓');
-  }catch(err){ showErr('errComplete', err.message); }
-  finally{ btn.disabled = false; btn.textContent = 'Créer ma fiche'; }
-});
+async function renderNavbar(){
+const bar = document.getElementById('fixedNavbar');
+try{
+const r = await fetch('/api/nav-items');
+const d = await r.json();
+const items = d.items || [];
+if(!items.length){ bar.style.display='none'; return; }
+bar.innerHTML = items.map(it=>`<a class="fnav-btn" href="${esc(it.url)}"><svg viewBox="0 0 24 24">${ICONS[it.icon]||ICONS.grid}</svg><span>${esc(it.label)}</span></a>`).join('');
+}catch(e){ bar.style.display='none'; }
+}
 
 (async ()=>{
-  const { user, profile } = await initNav();
-  if(!user){ document.getElementById('gateMsg').style.display = ''; return; }
-  if(!profile){ document.getElementById('completeContent').style.display = ''; return; }
-  document.getElementById('dashContent').style.display = ''; fillDashboard(profile);
+fillSectors();
+renderNavbar();
+let user = null;
+try{ const r = await fetch('/api/auth/session', { credentials:'include' }); user = (await r.json()).user || null; }catch(e){ user = null; }
+if(!user){ document.getElementById('gateMsg').style.display=''; return; }
+document.getElementById('pageContent').style.display='';
+PROFILE = user.profile || null;
+if(PROFILE){
+fillView(PROFILE, user.email);
+} else {
+setNoProfileMode();
+fillView({ secteur: SECTORS[0] }, user.email);
+}
 })();
 </script>
 </body>
