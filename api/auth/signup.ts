@@ -33,8 +33,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     return res.status(400).json({ error: 'Numéro WhatsApp invalide.' });
   }
 
-  if (String(password).length < 6) {
-    return res.status(400).json({ error: 'Le mot de passe doit contenir au moins 6 caractères.' });
+  if (String(password).length < 8) {
+    return res.status(400).json({ error: 'Le mot de passe doit contenir au moins 8 caractères.' });
   }
 
   const { data, error: linkError } = await supabaseAdmin.auth.admin.generateLink({
@@ -45,7 +45,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   });
 
   if (linkError || !data.user) {
-    return res.status(400).json({ error: linkError?.message || 'Impossible de créer le compte.' });
+    // Réponse neutre : ne révèle pas si l'email est déjà inscrit
+    return res.status(200).json({ ok: true, pendingConfirmation: true });
   }
 
   const userId = data.user.id;
