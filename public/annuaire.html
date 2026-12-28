@@ -413,6 +413,11 @@ USER = r.data.user || null;
 if(USER){
 document.querySelectorAll('[data-auth]').forEach(el=>{});
 }
+const qs = new URLSearchParams(location.search);
+const qSector = qs.get('sector');
+if (qSector && SECTORS.includes(qSector)) FILTER = qSector;
+const qText = (qs.get('q') || '').slice(0, 80);
+if (qText) { QUERY = qText; document.getElementById('search').value = qText; }
 renderChips();
 load(true);
 })();

@@ -3,342 +3,251 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kontak — Trouve ton réseau</title>
+<meta name="description" content="Kontak : l'annuaire professionnel où les entrepreneurs se font trouver et contactent directement leurs clients sur WhatsApp.">
+<title>Kontak — L'annuaire professionnel</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500&family=Sora:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{
---bg:#FFFFFF;--bg-soft:#F3FBF5;--ink:#0E2A1B;--green:#25D366;--green-dark:#128C4A;
---orange:#FF8A3D;--gold:#E8A33D;--line:rgba(14,42,27,0.10);--muted:rgba(14,42,27,0.58);
-}
-*{box-sizing:border-box;}
-@media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important;}}
-html{scroll-behavior:smooth;}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:'Sora',sans-serif;-webkit-font-smoothing:antialiased;}
-h1,h2,h3{font-family:'Fraunces',serif;font-weight:600;margin:0;letter-spacing:-0.01em;}
-a{color:inherit;}
-.wrap{max-width:1120px;margin:0 auto;padding:0 22px;}
-
-header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,0.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);}
-.nav{display:flex;align-items:center;justify-content:space-between;height:64px;gap:12px;}
-.logo{font-family:'Fraunces',serif;font-style:italic;font-size:22px;text-decoration:none;color:var(--ink);}
-.logo span{color:var(--green-dark);}
-.nav-links{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end;}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 18px;border-radius:100px;font:600 14px 'Sora',sans-serif;text-decoration:none;border:1.5px solid transparent;cursor:pointer;transition:transform .15s ease,background .2s ease;}
-.btn:active{transform:scale(.97);}
-.btn-fill{background:var(--green);color:#fff;}
-.btn-fill:hover{background:var(--green-dark);}
-.btn-line{background:transparent;color:var(--ink);border-color:var(--line);}
-.btn-line:hover{border-color:var(--green);}
-.btn-dark{background:var(--ink);color:#fff;}
-
-.hero{position:relative;overflow:hidden;padding:64px 0 56px;background:
-radial-gradient(900px 420px at 85% -10%, rgba(37,211,102,0.16), transparent 60%),
-radial-gradient(700px 380px at -10% 110%, rgba(232,163,61,0.14), transparent 60%),
-var(--bg-soft);}
-.hero-inner{display:grid;grid-template-columns:1fr;gap:40px;align-items:center;}
-@media(min-width:920px){.hero-inner{grid-template-columns:1.05fr .95fr;gap:56px;}}
-.kicker{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:100px;background:#fff;border:1px solid var(--line);font:700 11px 'Space Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--green-dark);}
-.kicker i{width:7px;height:7px;border-radius:50%;background:var(--green);display:inline-block;animation:pulse 1.6s infinite;}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
-.hero h1{font-size:clamp(36px,6.2vw,62px);line-height:1.05;margin-top:18px;}
-.hero h1 .rot{display:inline-block;color:var(--green-dark);font-style:italic;min-width:4ch;transition:opacity .35s ease, transform .35s ease;}
-.hero h1 .rot.out{opacity:0;transform:translateY(6px);}
-.hero p.lead{font-size:17px;line-height:1.6;color:var(--muted);max-width:520px;margin:18px 0 0;}
-.hero-ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px;}
-.hero-proof{display:flex;gap:22px;flex-wrap:wrap;margin-top:30px;}
-.hero-proof div{font-size:13px;color:var(--muted);}
-.hero-proof b{display:block;font:700 24px 'Fraunces',serif;color:var(--ink);}
-
-.stage{position:relative;display:flex;justify-content:center;}
-.card-stack{position:relative;width:100%;max-width:360px;height:420px;}
-.pcard{position:absolute;left:0;right:0;background:#fff;border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:0 24px 50px -22px rgba(14,42,27,.28);}
-.pcard.back1{top:28px;left:22px;right:-22px;opacity:.55;transform:rotate(3deg);}
-.pcard.back2{top:56px;left:44px;right:-44px;opacity:.3;transform:rotate(6deg);}
-.pcard.front{top:0;}
-.pc-head{display:flex;gap:14px;align-items:center;}
-.av{width:52px;height:52px;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font:600 18px 'Fraunces',serif;flex-shrink:0;}
-.pc-name{font:600 19px 'Fraunces',serif;}
-.pc-loc{font:400 12px 'Space Mono',monospace;color:var(--muted);margin-top:2px;}
-.pc-tag{display:inline-block;margin-top:14px;padding:5px 11px;border-radius:100px;background:var(--bg-soft);color:var(--green-dark);font:700 11px 'Space Mono',monospace;text-transform:uppercase;letter-spacing:.05em;}
-.pc-chat{margin-top:16px;border-top:1px dashed var(--line);padding-top:14px;display:flex;flex-direction:column;gap:8px;}
-.bub{max-width:82%;padding:9px 12px;border-radius:14px;font-size:13px;line-height:1.4;}
-.bub.them{background:var(--bg-soft);align-self:flex-start;border-bottom-left-radius:4px;}
-.bub.me{background:#DCF8C6;align-self:flex-end;border-bottom-right-radius:4px;}
-.fab{position:absolute;right:-6px;bottom:6px;background:var(--ink);color:#fff;border-radius:100px;padding:10px 14px;font:600 12px 'Sora',sans-serif;box-shadow:0 14px 28px -12px rgba(14,42,27,.5);}
-
-.live{background:var(--ink);color:#fff;}
-.live-grid{display:grid;grid-template-columns:repeat(2,1fr);}
-@media(min-width:760px){.live-grid{grid-template-columns:repeat(4,1fr);}}
-.live-cell{padding:26px 20px;border-right:1px solid rgba(255,255,255,.08);}
-.live-cell:last-child{border-right:0;}
-.live-cell b{display:block;font:700 28px 'Fraunces',serif;color:#fff;}
-.live-cell span{font:400 12px 'Space Mono',monospace;color:rgba(255,255,255,.6);text-transform:uppercase;letter-spacing:.06em;}
-
-section.block{padding:72px 0;}
-.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:28px;}
-.sec-head h2{font-size:clamp(26px,3.6vw,38px);line-height:1.1;max-width:560px;}
-.sec-head p{color:var(--muted);max-width:420px;margin:8px 0 0;font-size:15px;line-height:1.6;}
-
-.rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 18px;-webkit-overflow-scrolling:touch;}
-.rail::-webkit-scrollbar{display:none;}
-.rail-card{flex:0 0 min(280px,78vw);scroll-snap-align:start;background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;transition:transform .2s ease,border-color .2s ease;}
-.rail-card:hover{transform:translateY(-3px);border-color:var(--green);}
-.rail-card .av{width:44px;height:44px;font-size:15px;}
-.rail-card .top{display:flex;gap:12px;align-items:center;}
-.rail-card .nm{font:600 16px 'Fraunces',serif;line-height:1.2;}
-.rail-card .meta{font:400 11.5px 'Space Mono',monospace;color:var(--muted);margin-top:3px;}
-.rail-card .sec{display:inline-block;margin-top:14px;padding:4px 10px;border-radius:100px;background:var(--bg-soft);color:var(--green-dark);font:700 10.5px 'Space Mono',monospace;text-transform:uppercase;}
-.rail-empty{color:var(--muted);padding:24px 0;}
-
-.bento{display:grid;grid-template-columns:1fr;gap:14px;}
-@media(min-width:800px){.bento{grid-template-columns:1.4fr 1fr 1fr;grid-auto-rows:minmax(180px,auto);}
-.bento .big{grid-row:span 2;}}
-.tile{border-radius:22px;padding:26px;border:1px solid var(--line);background:#fff;position:relative;overflow:hidden;}
-.tile h3{font-size:21px;margin-bottom:8px;}
-.tile p{color:var(--muted);font-size:14.5px;line-height:1.6;margin:0;}
-.tile .ico{width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;margin-bottom:16px;}
-.tile .ico svg{width:22px;height:22px;}
-.tile.green{background:var(--green);border-color:var(--green);color:#fff;}
-.tile.green p{color:rgba(255,255,255,.88);}
-.tile.green .ico{background:rgba(255,255,255,.18);color:#fff;}
-.tile.dark{background:var(--ink);border-color:var(--ink);color:#fff;}
-.tile.dark p{color:rgba(255,255,255,.7);}
-.tile.dark .ico{background:rgba(255,255,255,.1);color:var(--gold);}
-.tile.soft{background:var(--bg-soft);}
-.tile.soft .ico{background:#fff;color:var(--green-dark);}
-.tile .glow{position:absolute;right:-40px;bottom:-40px;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle,rgba(232,163,61,.35),transparent 70%);}
-
-.steps{display:grid;grid-template-columns:1fr;gap:22px;}
-@media(min-width:800px){.steps{grid-template-columns:repeat(3,1fr);}}
-.step{position:relative;padding-top:8px;}
-.step .n{font:700 13px 'Space Mono',monospace;color:var(--green-dark);letter-spacing:.08em;}
-.step h3{font-size:20px;margin:8px 0 8px;}
-.step p{color:var(--muted);font-size:14.5px;line-height:1.6;margin:0;}
-.step::before{content:'';display:block;height:2px;background:var(--line);margin-bottom:18px;border-radius:2px;}
-.step.on::before{background:var(--green);}
-
-.plans{display:grid;grid-template-columns:1fr;gap:14px;}
-@media(min-width:800px){.plans{grid-template-columns:1fr 1fr;}}
-.plan{border:1.5px solid var(--line);border-radius:22px;padding:28px;background:#fff;display:flex;flex-direction:column;gap:12px;}
-.plan.hi{border-color:var(--green);box-shadow:0 20px 40px -26px rgba(37,211,102,.7);}
-.plan .tag{align-self:flex-start;font:700 10.5px 'Space Mono',monospace;text-transform:uppercase;letter-spacing:.06em;padding:5px 10px;border-radius:100px;background:var(--bg-soft);color:var(--green-dark);}
-.plan h3{font-size:22px;}
-.plan .price{font:600 34px 'Fraunces',serif;}
-.plan .price small{font:400 13px 'Sora',sans-serif;color:var(--muted);}
-.plan ul{margin:6px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;}
-.plan li{font-size:14px;color:var(--muted);display:flex;gap:10px;align-items:flex-start;}
-.plan li::before{content:'';width:8px;height:8px;margin-top:6px;border-radius:50%;background:var(--green);flex-shrink:0;}
-.plan .btn{margin-top:auto;}
-
-.final{margin:24px 0 72px;border-radius:28px;padding:54px 28px;text-align:center;color:#fff;background:linear-gradient(135deg,var(--ink) 0%,var(--green-dark) 100%);position:relative;overflow:hidden;}
-.final h2{font-size:clamp(28px,4vw,42px);line-height:1.1;max-width:680px;margin:0 auto;}
-.final p{color:rgba(255,255,255,.78);max-width:520px;margin:14px auto 0;font-size:15.5px;line-height:1.6;}
-.final .hero-ctas{justify-content:center;}
-.final .btn-line{border-color:rgba(255,255,255,.35);color:#fff;}
-
-footer{border-top:1px solid var(--line);padding:30px 0 40px;color:var(--muted);font-size:13px;}
-footer .row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;align-items:center;}
-footer a{text-decoration:none;color:var(--muted);margin-left:16px;}
-footer a:hover{color:var(--ink);}
-
-.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease, transform .7s ease;}
-.reveal.in{opacity:1;transform:none;}
+:root{--ink:#0E2A1B;--green:#25D366;--green-dark:#128C4A;--soft:#F3FBF5;--line:rgba(14,42,27,.1);--muted:rgba(14,42,27,.64)}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Sora',sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased;line-height:1.55}
+h1,h2,h3{font-family:'Fraunces',serif;font-weight:600;margin:0;letter-spacing:-.01em}
+a{color:inherit}
+p{margin:0}
+.wrap{max-width:1140px;margin:0 auto;padding:0 22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;border-radius:100px;font:600 14.5px 'Sora',sans-serif;text-decoration:none;border:1.5px solid transparent;cursor:pointer;transition:background .2s,border-color .2s,transform .15s;white-space:nowrap}
+.btn:active{transform:scale(.98)}
+.btn-primary{background:var(--green);color:#fff}
+.btn-primary:hover{background:var(--green-dark)}
+.btn-ghost{background:#fff;border-color:var(--line);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--green)}
+.btn-dark{background:var(--ink);color:#fff}
+.eyebrow{font:700 12px 'Sora',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--green-dark)}
+.ico{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.muted{color:var(--muted)}
+.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:66px;gap:14px}
+.logo{font:italic 600 23px 'Fraunces',serif;text-decoration:none;color:var(--ink)}
+.logo span{color:var(--green-dark)}
+.nav{display:flex;align-items:center;gap:6px}
+.nav .link{padding:8px 12px;border-radius:8px;text-decoration:none;font-weight:600;font-size:14px}
+.nav .link:hover{background:var(--soft)}
+.nav .btn{padding:9px 16px;font-size:13.5px}
+@media(max-width:760px){.nav .link{display:none}}
+.hero{padding:76px 0 66px;background:radial-gradient(900px 420px at 88% -12%,rgba(37,211,102,.14),transparent 62%),linear-gradient(180deg,var(--soft),#fff)}
+.hero h1{font-size:clamp(36px,5.6vw,60px);line-height:1.06;margin:16px 0 18px;max-width:18ch}
+.hero h1 em{font-style:italic;color:var(--green-dark)}
+.lead{font-size:17px;color:var(--muted);max-width:52ch;margin-bottom:28px}
+.search{display:flex;gap:8px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:8px;max-width:640px;box-shadow:0 18px 40px -26px rgba(14,42,27,.35)}
+.search input{flex:1;min-width:0;border:0;outline:none;font:400 15.5px 'Sora',sans-serif;padding:12px;color:var(--ink);background:transparent}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chips a{font-size:13px;font-weight:600;text-decoration:none;padding:7px 13px;border-radius:100px;background:#fff;border:1px solid var(--line)}
+.chips a:hover{border-color:var(--green)}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);margin-top:44px;border-top:1px solid var(--line);max-width:640px}
+@media(min-width:620px){.stats{grid-template-columns:repeat(4,1fr)}}
+.stat{padding:18px 12px 0 0}
+.stat b{display:block;font:600 28px 'Fraunces',serif}
+.stat span{font-size:12.5px;color:var(--muted)}
+.sec{padding:80px 0}
+.sec.alt{background:var(--soft)}
+.sec-h{max-width:660px;margin-bottom:34px}
+.sec-h h2{font-size:clamp(28px,3.4vw,40px);line-height:1.12;margin:10px 0 12px}
+.sec-h p{color:var(--muted)}
+.sec-h .row{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;max-width:none}
+.rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 14px;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.pcard{flex:0 0 268px;scroll-snap-align:start;border:1px solid var(--line);border-radius:18px;padding:20px;background:#fff;transition:transform .2s,border-color .2s}
+.pcard:hover{transform:translateY(-3px);border-color:var(--green)}
+.prow{display:flex;gap:12px;align-items:center}
+.av{width:46px;height:46px;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font:600 16px 'Fraunces',serif;flex-shrink:0}
+.nm{font:600 17px 'Fraunces',serif;line-height:1.2}
+.loc{font-size:12.5px;color:var(--muted);margin-top:2px}
+.tag{display:inline-block;margin-top:14px;font:700 10.5px 'Sora',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--green-dark);background:var(--soft);padding:4px 10px;border-radius:100px}
+.feats{display:grid;gap:16px;grid-template-columns:1fr}
+@media(min-width:800px){.feats{grid-template-columns:repeat(3,1fr)}}
+.feat{border:1px solid var(--line);border-radius:20px;padding:26px;background:#fff}
+.feat .box{width:48px;height:48px;border-radius:14px;background:var(--soft);color:var(--green-dark);display:flex;align-items:center;justify-content:center;margin-bottom:18px}
+.feat h3{font-size:20px;margin-bottom:8px}
+.feat p{font-size:14.5px;color:var(--muted)}
+.steps{display:grid;gap:28px;grid-template-columns:1fr}
+@media(min-width:800px){.steps{grid-template-columns:repeat(3,1fr)}}
+.step{border-top:2px solid var(--line);padding-top:20px}
+.step.on{border-color:var(--green)}
+.step .n{font:600 13px 'Sora',sans-serif;color:var(--green-dark);letter-spacing:.1em}
+.step h3{font-size:21px;margin:8px 0}
+.step p{font-size:14.5px;color:var(--muted)}
+.pricing{display:grid;gap:16px;grid-template-columns:1fr}
+@media(min-width:800px){.pricing{grid-template-columns:1fr 1fr}}
+.price-card{border:1px solid var(--line);border-radius:22px;padding:28px;background:#fff;display:flex;flex-direction:column;gap:10px}
+.price-card.hi{border-color:var(--green);box-shadow:0 22px 44px -28px rgba(37,211,102,.8)}
+.price-card h3{font-size:22px}
+.price{font:600 32px 'Fraunces',serif}
+.price small{font:400 13px 'Sora',sans-serif;color:var(--muted)}
+.plist{display:grid;gap:12px;grid-template-columns:1fr;margin-top:6px}
+@media(min-width:800px){.plist{grid-template-columns:repeat(3,1fr)}}
+.plist .plan{border:1px solid var(--line);border-radius:16px;padding:16px;background:#fff}
+.plan b{display:block}
+.price-card .btn{margin-top:auto;align-self:flex-start}
+.faq{max-width:760px}
+.faq details{border-bottom:1px solid var(--line);padding:18px 0}
+.faq summary{cursor:pointer;font-weight:600;font-size:16px;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:'+';font-size:22px;line-height:1;color:var(--green-dark)}
+.faq details[open] summary::after{content:'−'}
+.faq details p{margin-top:10px;color:var(--muted);font-size:14.5px}
+.cta{margin:0 0 80px;border-radius:28px;padding:56px 26px;text-align:center;color:#fff;background:linear-gradient(135deg,var(--ink),var(--green-dark))}
+.cta h2{font-size:clamp(28px,4vw,42px);line-height:1.1;max-width:20ch;margin:0 auto}
+.cta p{color:rgba(255,255,255,.8);margin:14px auto 26px;max-width:50ch}
+.cta .btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.4)}
+footer{border-top:1px solid var(--line);padding:30px 0 40px;font-size:13.5px;color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px}
+footer a{text-decoration:none;color:var(--muted);margin-left:16px}
+footer a:hover{color:var(--ink)}
+.js .reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+.js .reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .reveal{opacity:1;transform:none;transition:none}*{transition:none!important}}
 </style>
 </head>
 <body>
-
-<header>
-<div class="wrap nav">
+<header class="top">
+<div class="wrap">
 <a class="logo" href="index.html">Kon<span>tak</span></a>
-<nav class="nav-links">
-<a class="btn btn-line" href="annuaire.html">Annuaire</a>
-<a class="btn btn-line" href="connexion.html" data-auth="guest">Connexion</a>
-<a class="btn btn-fill" href="inscription.html" data-auth="guest">S'inscrire</a>
-<a class="btn btn-line" href="admin.html" data-auth="admin">Admin</a>
-<a class="btn btn-line" href="dashboard.html" data-auth="user">Mon espace</a>
-<a class="btn btn-dark" href="#" data-auth="user" data-action="logout">Déconnexion</a>
+<nav class="nav">
+<a class="link" href="annuaire.html">Annuaire</a>
+<a class="link" href="abonnement.html">Tarifs</a>
+<a class="btn btn-ghost" href="connexion.html" data-auth="guest">Connexion</a>
+<a class="btn btn-primary" href="inscription.html" data-auth="guest">Créer ma fiche</a>
+<a class="btn btn-ghost" href="dashboard.html" data-auth="user" hidden>Mon espace</a>
+<button class="btn btn-dark" data-action="logout" data-auth="user" hidden>Déconnexion</button>
 </nav>
 </div>
 </header>
 
 <section class="hero">
-<div class="wrap hero-inner">
-<div>
-<span class="kicker"><i></i> Annuaire business en direct</span>
-<h1>Trouve un <span class="rot" id="rotWord">plombier</span> ou un contact business, <em>à ta portée</em>.</h1>
-<p class="lead">Kontak relie les entrepreneurs et leurs clients. Chaque fiche a un WhatsApp : la conversation commence en un clic, sans intermédiaire.</p>
-<div class="hero-ctas">
-<a class="btn btn-fill" href="inscription.html">Créer ma fiche gratuitement</a>
-<a class="btn btn-line" href="annuaire.html">Explorer l'annuaire</a>
-</div>
-<div class="hero-proof">
-<div><b id="heroMembers">—</b>membres inscrits</div>
-<div><b>8</b>secteurs d'activité</div>
-<div><b>2 cr.</b>par contact WhatsApp</div>
-</div>
-</div>
-
-<div class="stage">
-<div class="card-stack">
-<div class="pcard back2"></div>
-<div class="pcard back1"></div>
-<div class="pcard front">
-<div class="pc-head">
-<div class="av">AC</div>
-<div>
-<div class="pc-name">Aïcha Créations</div>
-<div class="pc-loc">Dakar, Sénégal</div>
-</div>
-</div>
-<span class="pc-tag">Mode &amp; beauté</span>
-<div class="pc-chat">
-<div class="bub them">Bonjour, je vous ai trouvée sur Kontak. Vous faites des robes sur mesure ?</div>
-<div class="bub me">Oui ! Dites-moi la date et la taille.</div>
-<div class="bub them">Mariage samedi, taille 40. Vous livrez à Thiès ?</div>
-</div>
-</div>
-<div class="fab">Discuter sur WhatsApp</div>
-</div>
+<div class="wrap">
+<span class="eyebrow">Annuaire professionnel</span>
+<h1>Trouvez les bons professionnels, <em>et soyez trouvé</em>.</h1>
+<p class="lead">Kontak connecte les entrepreneurs à leurs clients. Chaque fiche présente une activité claire, et la conversation démarre sur WhatsApp.</p>
+<form class="search" id="searchForm" role="search">
+<input id="q" type="search" maxlength="80" placeholder="Un métier, un service, une ville…" aria-label="Rechercher">
+<button class="btn btn-primary" type="submit">Rechercher</button>
+</form>
+<div class="chips" id="chips"></div>
+<div class="stats">
+<div class="stat"><b id="statMembers">0</b><span>membres inscrits</span></div>
+<div class="stat"><b>8</b><span>secteurs d'activité</span></div>
+<div class="stat"><b>2</b><span>crédits par contact</span></div>
+<div class="stat"><b>0</b><span>intermédiaire</span></div>
 </div>
 </div>
 </section>
 
-<div class="live">
-<div class="wrap live-grid">
-<div class="live-cell"><b id="liveMembers">—</b><span>membres</span></div>
-<div class="live-cell"><b>8</b><span>secteurs</span></div>
-<div class="live-cell"><b>2 min</b><span>pour créer sa fiche</span></div>
-<div class="live-cell"><b>100%</b><span>contact direct</span></div>
-</div>
-</div>
-
-<section class="block">
+<section class="sec">
 <div class="wrap">
-<div class="sec-head reveal">
-<div>
-<h2>Des fiches réelles, publiées maintenant</h2>
-<p>Pas d'exemples inventés : voici des membres de l'annuaire en ce moment.</p>
+<div class="sec-h reveal">
+<span class="eyebrow">Fonctionnement</span>
+<h2>Une fiche claire, et un contact direct</h2>
+<p>Vos clients trouvent votre activité en quelques secondes, et vous répondez sans intermédiaire.</p>
 </div>
-<a class="btn btn-line" href="annuaire.html">Voir tout l'annuaire</a>
-</div>
-<div class="rail reveal" id="rail">
-<div class="rail-empty">Chargement des fiches…</div>
-</div>
-</div>
-</section>
-
-<section class="block" style="padding-top:0;">
-<div class="wrap">
-<div class="sec-head reveal">
-<div>
-<h2>Tout ce qu'il faut pour être trouvé</h2>
-<p>Une fiche simple, une recherche par ville et secteur, et des outils pour développer ton activité.</p>
-</div>
-</div>
-<div class="bento">
-<div class="tile dark big reveal">
-<div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></div>
-<h3>Recherche par ville et secteur</h3>
-<p>Tes clients tapent ce dont ils ont besoin et tombent directement sur ta fiche, avec ton WhatsApp.</p>
-<div class="glow"></div>
-</div>
-<div class="tile green reveal">
-<div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 8.4 8.4 0 0 1-4-1L3 20l1-4.5A8.4 8.4 0 0 1 3 11.5 8.5 8.5 0 0 1 11.5 3 8.5 8.5 0 0 1 21 11.5z"/></svg></div>
+<div class="feats">
+<article class="feat reveal">
+<div class="box"><svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></div>
+<h3>Recherche ciblée</h3>
+<p>Vos clients tapent un métier et une ville, et tombent directement sur votre fiche.</p>
+</article>
+<article class="feat reveal">
+<div class="box"><svg class="ico" viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 8.4 8.4 0 0 1-4-1L3 20l1-4.5A8.4 8.4 0 0 1 3 11.5 8.5 8.5 0 0 1 11.5 3 8.5 8.5 0 0 1 21 11.5z"/></svg></div>
 <h3>Contact direct</h3>
-<p>Un clic ouvre WhatsApp. Pas de messagerie à gérer, pas d'intermédiaire.</p>
-</div>
-<div class="tile soft reveal">
-<div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="3"/><path d="M2 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><circle cx="17.5" cy="8.5" r="2.3"/><path d="M15.2 14.6c2.6.2 4.8 2.2 4.8 5.4"/></svg></div>
-<h3>Parrainage</h3>
-<p>Invite des confrères et touche une commission sur leurs achats confirmés.</p>
-</div>
-<div class="tile soft reveal">
-<div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/></svg></div>
-<h3>Campagnes mail</h3>
-<p>Écris à tes contacts depuis Kontak, avec tes coordonnées en réponse directe.</p>
-</div>
+<p>Un membre qui vous choisit ouvre la conversation WhatsApp. Pas de messagerie intermédiaire.</p>
+</article>
+<article class="feat reveal">
+<div class="box"><svg class="ico" viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.4 8.7 8 11 4.6-2.3 8-6 8-11V5l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg></div>
+<h3>Coordonnées protégées</h3>
+<p>Votre numéro n'est pas affiché dans l'annuaire. Il est révélé uniquement à la demande d'un membre.</p>
+</article>
 </div>
 </div>
 </section>
 
-<section class="block" style="padding-top:0;">
+<section class="sec alt">
 <div class="wrap">
-<div class="sec-head reveal">
+<div class="sec-h reveal">
+<div class="row">
 <div>
-<h2>Trois étapes, c'est tout</h2>
+<span class="eyebrow">Membres</span>
+<h2>Inscrits récemment</h2>
 </div>
+<a class="btn btn-ghost" href="annuaire.html">Voir tout l'annuaire</a>
+</div>
+</div>
+<div class="rail reveal" id="rail"><p class="muted">Chargement…</p></div>
+</div>
+</section>
+
+<section class="sec">
+<div class="wrap">
+<div class="sec-h reveal">
+<span class="eyebrow">Démarrer</span>
+<h2>Trois étapes pour être visible</h2>
 </div>
 <div class="steps">
-<div class="step reveal on">
-<div class="n">01</div>
-<h3>Crée ta fiche</h3>
-<p>Nom, WhatsApp, ville et secteur. Quelques minutes, sans rien installer.</p>
-</div>
-<div class="step reveal">
-<div class="n">02</div>
-<h3>Sois trouvé</h3>
-<p>Les visiteurs cherchent par ville ou secteur et découvrent ton business.</p>
-</div>
-<div class="step reveal">
-<div class="n">03</div>
-<h3>Reçois des contacts</h3>
-<p>Les conversations commencent sur WhatsApp. Tu gères tout depuis ton espace.</p>
-</div>
+<div class="step on reveal"><div class="n">01</div><h3>Créez votre fiche</h3><p>Nom, activité, ville et WhatsApp. Quelques minutes suffisent.</p></div>
+<div class="step reveal"><div class="n">02</div><h3>Soyez trouvé</h3><p>Votre fiche apparaît dans l'annuaire, par secteur et par ville.</p></div>
+<div class="step reveal"><div class="n">03</div><h3>Échangez</h3><p>Quand un membre vous choisit, la discussion commence sur WhatsApp.</p></div>
 </div>
 </div>
 </section>
 
-<section class="block" style="padding-top:0;">
+<section class="sec alt">
 <div class="wrap">
-<div class="sec-head reveal">
-<div>
-<h2>Des crédits, un abonnement, selon ton rythme</h2>
-<p>Commence avec des crédits. Passe à un forfait si tu contactes beaucoup de membres.</p>
+<div class="sec-h reveal">
+<span class="eyebrow">Tarifs</span>
+<h2>Payez seulement ce que vous utilisez</h2>
+<p>Créer sa fiche est gratuit. Les crédits servent à révéler les contacts ; les forfaits sont pour un usage régulier.</p>
 </div>
-<a class="btn btn-line" href="abonnement.html">Voir tous les tarifs</a>
-</div>
-<div class="plans">
-<div class="plan reveal">
-<span class="tag">Crédits</span>
-<h3>Pack à la demande</h3>
+<div class="pricing">
+<div class="price-card reveal">
+<h3>Crédits</h3>
 <div class="price">dès 200 <small>FCFA</small></div>
-<ul>
-<li>50 crédits pour commencer</li>
-<li>Paiement sécurisé via LeekPay</li>
-<li>Aucun engagement</li>
-</ul>
-<a class="btn btn-line" href="abonnement.html">Acheter des crédits</a>
+<p class="muted">Des packs à la demande. 2 crédits par contact révélé.</p>
+<a class="btn btn-ghost" href="abonnement.html">Voir les packs</a>
 </div>
-<div class="plan hi reveal">
-<span class="tag">Abonnement</span>
-<h3>Forfaits mensuels</h3>
-<div class="price">sur mesure <small>par mois</small></div>
-<ul>
-<li>Plus de crédits chaque mois</li>
-<li>Avantages détaillés par forfait</li>
-<li>Résiliable à tout moment</li>
-</ul>
-<a class="btn btn-fill" href="abonnement.html">Voir les forfaits</a>
+<div class="price-card hi reveal">
+<h3>Abonnements</h3>
+<p class="muted">Des forfaits mensuels pour les activités qui contactent beaucoup de membres.</p>
+<div class="plist" id="plist"><p class="muted">Chargement…</p></div>
+<a class="btn btn-primary" href="abonnement.html">Voir les forfaits</a>
 </div>
 </div>
 </div>
 </section>
 
-<section class="wrap reveal">
-<div class="final">
-<h2>Ta prochaine cliente te cherche déjà.</h2>
-<p>Crée ta fiche en moins de deux minutes et laisse-la te trouver.</p>
-<div class="hero-ctas">
-<a class="btn btn-fill" href="inscription.html">Créer ma fiche</a>
-<a class="btn btn-line" href="annuaire.html">Explorer l'annuaire</a>
-</div>
+<section class="sec">
+<div class="wrap faq">
+<div class="sec-h reveal"><span class="eyebrow">Questions fréquentes</span><h2>Vous vous posez peut-être ces questions</h2></div>
+<details class="reveal"><summary>Créer ma fiche est-il gratuit ?</summary><p>Oui. L'inscription et la création de fiche sont gratuites. Seule la révélation d'un contact se paie, en crédits.</p></details>
+<details class="reveal"><summary>Mes coordonnées sont-elles publiques ?</summary><p>Le numéro WhatsApp n'est pas affiché dans l'annuaire. Il est révélé quand un membre choisit de vous contacter.</p></details>
+<details class="reveal"><summary>Comment fonctionne le parrainage ?</summary><p>Partagez votre lien personnel. Pour chaque achat confirmé de votre filleul, une commission de 10 % est ajoutée à votre solde.</p></details>
+<details class="reveal"><summary>Je n'ai pas reçu l'email de confirmation</summary><p>Vérifiez vos courriers indésirables. Si le message n'arrive pas, écrivez à kontakssupport@gmail.com.</p></details>
 </div>
 </section>
+
+<div class="wrap">
+<section class="cta reveal">
+<h2>Votre prochain client vous cherche déjà.</h2>
+<p>Créez votre fiche en quelques minutes et laissez-le vous trouver.</p>
+<div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+<a class="btn btn-primary" href="inscription.html">Créer ma fiche</a>
+<a class="btn btn-ghost" href="annuaire.html">Explorer l'annuaire</a>
+</div>
+</section>
+</div>
 
 <footer>
-<div class="wrap row">
-<div>© Kontak — Trouve ton réseau</div>
+<div class="wrap">
+<div>© Kontak — L'annuaire professionnel</div>
 <div>
 <a href="conditions.html">Conditions</a>
 <a href="politique.html">Confidentialité</a>
@@ -349,86 +258,111 @@ footer a:hover{color:var(--ink);}
 </footer>
 
 <script>
-async function initNav(){
-let user = null;
-try{
-const res = await fetch('/api/auth/session', { credentials: 'include' });
-const data = await res.json();
-user = data.user || null;
-}catch(e){ user = null; }
-const isAdmin = !!(user && user.isAdmin);
-document.querySelectorAll('[data-auth="guest"]').forEach(el=> el.style.display = user ? 'none' : '');
-document.querySelectorAll('[data-auth="user"]').forEach(el=> el.style.display = user ? '' : 'none');
-document.querySelectorAll('[data-auth="admin"]').forEach(el=> el.style.display = isAdmin ? '' : 'none');
+document.documentElement.classList.add('js');
+
+const $ = id => document.getElementById(id);
+const fmt = n => Number(n || 0).toLocaleString('fr-FR');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const SECTORS = ['Commerce','Mode & beauté','Restauration','Services','Tech & digital','Immobilier','Éducation','Autre'];
+
+// Tout le contenu venant de l'API passe par createElement + textContent
+function el(tag, cls, text) {
+  const n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (text != null) n.textContent = text;
+  return n;
 }
-document.addEventListener('click', async (e)=>{
-const t = e.target.closest('[data-action="logout"]');
-if(!t) return;
-e.preventDefault();
-await fetch('/api/auth/session', { method: 'DELETE', credentials: 'include' });
-window.location.href = 'index.html';
+const initials = s => (s || '').trim().split(/\s+/).map(w => w[0] || '').slice(0, 2).join('').toUpperCase() || 'K';
+
+async function getJSON(url) {
+  const r = await fetch(url, { credentials: 'include' });
+  if (!r.ok) throw new Error(String(r.status));
+  return r.json();
+}
+
+async function initNav() {
+  let user = null;
+  try { user = (await getJSON('/api/auth/session')).user || null; } catch (e) {}
+  document.querySelectorAll('[data-auth="guest"]').forEach(n => n.hidden = !!user);
+  document.querySelectorAll('[data-auth="user"]').forEach(n => n.hidden = !user);
+}
+
+document.addEventListener('click', async e => {
+  if (!e.target.closest('[data-action="logout"]')) return;
+  await fetch('/api/auth/session', { method: 'DELETE', credentials: 'include' });
+  location.href = 'index.html';
 });
 
-function initials(name){
-return (name||'').trim().split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase();
-}
-function esc(s){
-const d = document.createElement('div');
-d.textContent = s || '';
-return d.innerHTML;
-}
-async function loadHome(){
-try{
-const res = await fetch('/api/directory/list?limit=12');
-const data = await res.json();
-const total = (data.total ?? 0).toLocaleString('fr-FR');
-document.getElementById('heroMembers').textContent = total;
-document.getElementById('liveMembers').textContent = total;
+// Raccourcis par secteur : ouvrent l'annuaire filtré
+$('chips').replaceChildren(...SECTORS.slice(0, 5).map(s => {
+  const a = el('a', '', s);
+  a.href = 'annuaire.html?sector=' + encodeURIComponent(s);
+  return a;
+}));
 
-const rail = document.getElementById('rail');
-const list = data.profiles || [];
-if(list.length === 0){
-rail.innerHTML = '<div class="rail-empty">Les premières fiches arrivent bientôt. Sois le premier à t\'inscrire.</div>';
-return;
-}
-rail.innerHTML = list.map(p=>`
-<article class="rail-card">
-<div class="top">
-<div class="av">${esc(initials(p.business || p.nom))}</div>
-<div>
-<div class="nm">${esc(p.business || p.nom)}</div>
-<div class="meta">${esc(p.ville || '')}${p.pays ? ', '+esc(p.pays) : ''}</div>
-</div>
-</div>
-<span class="sec">${esc(p.secteur || '')}</span>
-</article>
-`).join('');
-}catch(e){
-document.getElementById('rail').innerHTML = '<div class="rail-empty">Impossible de charger les fiches pour l\'instant.</div>';
-}
+$('searchForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const q = $('q').value.trim().slice(0, 80);
+  location.href = 'annuaire.html' + (q ? '?q=' + encodeURIComponent(q) : '');
+});
+
+function countUp(node, to) {
+  if (reduce) { node.textContent = fmt(to); return; }
+  const start = performance.now(), dur = 900;
+  const step = t => {
+    const p = Math.min(1, (t - start) / dur);
+    node.textContent = fmt(Math.round(to * (1 - Math.pow(1 - p, 3))));
+    if (p < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
 }
 
-const WORDS = ['plombier','couturière','coiffeur','traiteur','électricien','photographe','restaurateur','développeur'];
-let wi = 0;
-const rot = document.getElementById('rotWord');
-if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
-setInterval(()=>{
-rot.classList.add('out');
-setTimeout(()=>{
-wi = (wi+1) % WORDS.length;
-rot.textContent = WORDS[wi];
-rot.classList.remove('out');
-}, 350);
-}, 2600);
+async function loadDirectory() {
+  const rail = $('rail');
+  try {
+    const d = await getJSON('/api/directory/list?limit=8');
+    countUp($('statMembers'), d.total || 0);
+    if (!d.profiles || !d.profiles.length) {
+      rail.replaceChildren(el('p', 'muted', 'Les premières fiches arrivent bientôt.'));
+      return;
+    }
+    rail.replaceChildren(...d.profiles.map(p => {
+      const card = el('article', 'pcard');
+      const row = el('div', 'prow');
+      const txt = el('div');
+      txt.append(el('div', 'nm', p.business || p.nom || ''), el('div', 'loc', [p.ville, p.pays].filter(Boolean).join(', ')));
+      row.append(el('div', 'av', initials(p.business || p.nom)), txt);
+      card.append(row, el('span', 'tag', p.secteur || ''));
+      return card;
+    }));
+  } catch (e) {
+    rail.replaceChildren(el('p', 'muted', 'Annuaire momentanément indisponible.'));
+  }
 }
 
-const io = new IntersectionObserver((entries)=>{
-entries.forEach(en=>{ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
-}, { threshold: 0.12 });
-document.querySelectorAll('.reveal').forEach(el=> io.observe(el));
+async function loadPlans() {
+  const box = $('plist');
+  try {
+    const plans = ((await getJSON('/api/plans/list')).plans || []).slice(0, 3);
+    if (!plans.length) throw new Error('vide');
+    box.replaceChildren(...plans.map(p => {
+      const c = el('div', 'plan');
+      c.append(el('b', '', p.name), el('span', 'muted', fmt(p.price) + ' FCFA / ' + (p.period || 'mois')));
+      return c;
+    }));
+  } catch (e) {
+    box.replaceChildren(el('p', 'muted', 'Les forfaits sont détaillés dans la page Tarifs.'));
+  }
+}
+
+const io = new IntersectionObserver(entries => entries.forEach(en => {
+  if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+}), { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(n => io.observe(n));
 
 initNav();
-loadHome();
+loadDirectory();
+loadPlans();
 </script>
 </body>
 </html>
