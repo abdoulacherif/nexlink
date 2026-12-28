@@ -4,21 +4,20 @@ import crypto from 'crypto';
 import { getSession } from '../lib/auth';
 import { supabaseAdmin } from '../lib/supabaseAdmin';
 
-// Ce fichier gère TROIS choses pour ne pas dépasser la limite de 12 fonctions
-// serverless du plan Vercel Hobby :
-//  1. POST (sans domaine perso pour l'instant) — création d'un paiement LeekPay
-//  2. GET  — polling : le client revient de la page de paiement et demande
-//            "est-ce que mon dernier paiement est passé ?" (obligatoire tant
-//            qu'aucun webhook n'est configuré côté LeekPay)
-//  3. POST avec header X-LeekPay-Signature — webhook, prêt pour quand le
-//            domaine sera acheté et le webhook configuré ; peut cohabiter
-//            avec le polling sans risque (les deux vérifient si le paiement
-//            est déjà confirmé avant de créditer, donc jamais de double-crédit)
-//
-// Body parsing désactivé : la signature du webhook se vérifie sur le corps
-// BRUT de la requête, pas sur du JSON reparsé.
 export const config = {
   api: { bodyParser: false },
+};
+
+const SITE = 'https://kontaks.vercel.app';
+
+// Source de vérité : le navigateur ne décide ni du prix ni des crédits.
+const CREDIT_PACKS: Record<number, number> = {
+  50: 200,
+  150: 350,
+  400: 500,
+  1500: 1000,
+  2500: 2000,
+  5000: 3500,
 };
 
 async function getRawBody(readable: Readable): Promise<Buffer> {
@@ -29,49 +28,129 @@ async function getRawBody(readable: Readable): Promise<Buffer> {
   return Buffer.concat(chunks);
 }
 
-// Applique le crédit correspondant au type de paiement — utilisé à la fois
-// par le polling et par le webhook, jamais deux fois pour le même paiement.
-async function applyPaymentCredit(userId: string, metadata: any, amount: number) {
-  if (metadata.kind === 'credits') {
-    const { data: profile } = await supabaseAdmin
-      .from('profiles')
-      .select('credits')
-      .eq('user_id', userId)
-      .maybeSingle();
-    const newCredits = (profile?.credits || 0) + (metadata.credits || 0);
-    await supabaseAdmin.from('profiles').update({ credits: newCredits }).eq('user_id', userId);
+type Order = { amount: number; description: string; metadata: Record<string, any>; returnPath: string };
+
+// Construit la commande côté serveur à partir de l'identifiant seulement.
+async function buildOrder(body: any): Promise<Order | { error: string; status: number }> {
+  const kind = body?.kind;
+
+  if (kind === 'credits') {
+    const credits = Number(body.credits);
+    const price = CREDIT_PACKS[credits];
+    if (!price) return { error: 'Pack inconnu.', status: 400 };
+    return {
+      amount: price,
+      description: `${credits} crédits Kontak`,
+      metadata: { kind: 'credits', credits },
+      returnPath: 'abonnement',
+    };
   }
 
-  if (metadata.kind === 'subscription') {
+  if (kind === 'subscription') {
+    const planId = typeof body.planId === 'string' ? body.planId : '';
+    const { data: plan } = await supabaseAdmin
+      .from('subscription_plans')
+      .select('id, name, price')
+      .eq('id', planId)
+      .eq('active', true)
+      .maybeSingle();
+    if (!plan) return { error: 'Forfait introuvable.', status: 400 };
+    return {
+      amount: Number(plan.price),
+      description: `Abonnement Kontak — ${plan.name}`,
+      metadata: { kind: 'subscription', plan_id: plan.id, plan_name: plan.name },
+      returnPath: 'abonnement',
+    };
+  }
+
+  if (kind === 'cagnotte') {
+    const campaignId = typeof body.campaignId === 'string' ? body.campaignId : '';
+    const { data: c } = await supabaseAdmin
+      .from('cagnotte_campaigns')
+      .select('id, name, entry_price, credits_reward, status')
+      .eq('id', campaignId)
+      .maybeSingle();
+    if (!c || c.status !== 'open') return { error: 'Cagnotte indisponible.', status: 400 };
+    return {
+      amount: Number(c.entry_price),
+      description: `Cagnotte Kontak — ${c.name}`,
+      metadata: { kind: 'cagnotte', campaign_id: c.id, credits_reward: Number(c.credits_reward) || 0 },
+      returnPath: 'cagnotte',
+    };
+  }
+
+  return { error: 'Type de paiement inconnu.', status: 400 };
+}
+
+async function addCredits(userId: string, amount: number) {
+  const { data: profile } = await supabaseAdmin
+    .from('profiles')
+    .select('credits')
+    .eq('user_id', userId)
+    .maybeSingle();
+  await supabaseAdmin
+    .from('profiles')
+    .update({ credits: (profile?.credits || 0) + amount })
+    .eq('user_id', userId);
+}
+
+// Applique le paiement à partir de la ligne enregistrée côté serveur
+// (jamais à partir des données envoyées par LeekPay ou le navigateur).
+async function applyPayment(payment: any) {
+  const m = payment.metadata || {};
+
+  if (m.kind === 'credits') {
+    await addCredits(payment.user_id, Number(m.credits) || 0);
+  }
+
+  if (m.kind === 'subscription') {
     await supabaseAdmin.from('subscription_requests').insert({
-      user_id: userId,
-      plan_id: metadata.plan_id,
-      plan_name: metadata.plan_name,
-      price: amount,
+      user_id: payment.user_id,
+      plan_id: m.plan_id,
+      plan_name: m.plan_name,
+      price: payment.amount,
       status: 'payé',
     });
   }
 
-  if (metadata.kind === 'cagnotte') {
-    const { data: profile } = await supabaseAdmin
-      .from('profiles')
-      .select('credits')
-      .eq('user_id', userId)
-      .maybeSingle();
-    const newCredits = (profile?.credits || 0) + (metadata.credits_reward || 0);
-    await supabaseAdmin.from('profiles').update({ credits: newCredits }).eq('user_id', userId);
-
+  if (m.kind === 'cagnotte') {
+    await addCredits(payment.user_id, Number(m.credits_reward) || 0);
     await supabaseAdmin.from('cagnotte_entries').insert({
-      campaign_id: metadata.campaign_id,
-      user_id: userId,
+      campaign_id: m.campaign_id,
+      user_id: payment.user_id,
     });
   }
 }
 
+// Réclame le paiement une seule fois (pending -> confirmé), puis l'applique.
+// Si le montant payé est inférieur au montant attendu, le paiement est refusé.
+async function claimAndApply(payment: any, paidAmount: number | null): Promise<'applied' | 'already' | 'amount'> {
+  if (paidAmount !== null && paidAmount < Number(payment.amount)) {
+    await supabaseAdmin.from('payments').update({ status: 'montant_invalide' }).eq('id', payment.id);
+    return 'amount';
+  }
+
+  const { data: claimed } = await supabaseAdmin
+    .from('payments')
+    .update({ status: 'confirmé' })
+    .eq('id', payment.id)
+    .eq('status', 'pending')
+    .select('id');
+  if (!claimed || claimed.length === 0) return 'already';
+
+  try {
+    await applyPayment(payment);
+    return 'applied';
+  } catch (err) {
+    // Erreur après réclamation : statut dédié pour vérification manuelle
+    await supabaseAdmin.from('payments').update({ status: 'erreur' }).eq('id', payment.id);
+    console.error('Erreur application paiement', payment.id, err);
+    return 'already';
+  }
+}
+
 export default async function handler(req: VercelRequest, res: VercelResponse) {
-  // =================================================================
-  // GET — Polling : "mon dernier paiement en attente est-il passé ?"
-  // =================================================================
+  // ---------- GET : le client demande si son dernier paiement est passé ----------
   if (req.method === 'GET') {
     const session = getSession(req);
     if (!session) return res.status(401).json({ error: 'Non authentifié' });
@@ -84,7 +163,6 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       .order('created_at', { ascending: false })
       .limit(1)
       .maybeSingle();
-
     if (!payment) return res.status(200).json({ status: null });
 
     try {
@@ -93,20 +171,19 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       });
       const data = await resp.json();
       const remoteStatus = data?.data?.status;
+      const rawAmount = data?.data?.amount;
+      const paidAmount = rawAmount === undefined || rawAmount === null ? null : Number(rawAmount);
 
       if (remoteStatus === 'paid') {
-        await applyPaymentCredit(session.userId, payment.metadata, payment.amount);
-        await supabaseAdmin.from('payments').update({ status: 'confirmé' }).eq('id', payment.id);
-        return res.status(200).json({ status: 'paid' });
+        const result = await claimAndApply(payment, paidAmount);
+        return res.status(200).json({ status: result === 'amount' ? 'failed' : 'paid' });
       }
-
       if (['failed', 'cancelled', 'expired'].includes(remoteStatus)) {
         await supabaseAdmin.from('payments').update({ status: remoteStatus }).eq('id', payment.id);
         return res.status(200).json({ status: remoteStatus });
       }
-
       return res.status(200).json({ status: 'pending' });
-    } catch (err: any) {
+    } catch {
       return res.status(200).json({ status: 'pending' });
     }
   }
@@ -116,9 +193,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   const rawBody = await getRawBody(req);
   const signature = req.headers['x-leekpay-signature'] as string | undefined;
 
-  // =================================================================
-  // POST avec signature — Webhook LeekPay (prêt pour plus tard)
-  // =================================================================
+  // ---------- POST avec signature : webhook LeekPay ----------
   if (signature) {
     const expected = crypto
       .createHmac('sha256', process.env.LEEKPAY_PUBLIC_KEY || '')
@@ -147,44 +222,19 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       return res.status(200).json({ ok: true, ignored: true });
     }
 
-    const metadata = data.metadata || {};
-    const userId = metadata.user_id;
-    if (!userId) return res.status(200).json({ ok: true, ignored: true });
-
-    const { data: existing } = await supabaseAdmin
+    // Retrouve la commande enregistrée à la création : on ignore les métadonnées du webhook
+    const { data: payment } = await supabaseAdmin
       .from('payments')
-      .select('id, status')
+      .select('*')
       .eq('checkout_id', data.checkout_id)
       .maybeSingle();
+    if (!payment) return res.status(200).json({ ok: true, ignored: true });
 
-    if (existing?.status === 'confirmé') {
-      return res.status(200).json({ ok: true, alreadyProcessed: true });
-    }
-
-    try {
-      await applyPaymentCredit(userId, metadata, data.amount);
-      if (existing) {
-        await supabaseAdmin.from('payments').update({ status: 'confirmé' }).eq('id', existing.id);
-      } else {
-        await supabaseAdmin.from('payments').insert({
-          user_id: userId,
-          checkout_id: data.checkout_id,
-          kind: metadata.kind,
-          amount: data.amount,
-          metadata,
-          status: 'confirmé',
-        });
-      }
-    } catch (err) {
-      console.error('Erreur traitement webhook LeekPay:', err);
-    }
-
+    await claimAndApply(payment, data.amount === undefined ? null : Number(data.amount));
     return res.status(200).json({ ok: true });
   }
 
-  // =================================================================
-  // POST sans signature — Création d'un paiement (depuis nos pages)
-  // =================================================================
+  // ---------- POST sans signature : création d'un paiement depuis le site ----------
   const session = getSession(req);
   if (!session) return res.status(401).json({ error: 'Non authentifié' });
 
@@ -195,10 +245,10 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     return res.status(400).json({ error: 'JSON invalide' });
   }
 
-  const { amount, description, metadata, returnPath } = body || {};
-  if (!amount || !description || !metadata || !metadata.kind) {
-    return res.status(400).json({ error: 'Paramètres manquants' });
-  }
+  const order = await buildOrder(body);
+  if ('error' in order) return res.status(order.status).json({ error: order.error });
+
+  const metadata = { ...order.metadata, user_id: session.userId };
 
   try {
     const resp = await fetch('https://leekpay.fr/api/v1/checkout', {
@@ -208,13 +258,13 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         'Content-Type': 'application/json',
       },
       body: JSON.stringify({
-        amount,
+        amount: order.amount,
         currency: 'XOF',
-        description,
-        return_url: `https://kontaks.vercel.app/${returnPath || 'abonnement'}?paid=1`,
-        cancel_url: `https://kontaks.vercel.app/${returnPath || 'abonnement'}`,
+        description: order.description,
+        return_url: `${SITE}/${order.returnPath}?paid=1`,
+        cancel_url: `${SITE}/${order.returnPath}`,
         customer_email: session.email || undefined,
-        metadata: { ...metadata, user_id: session.userId },
+        metadata,
       }),
     });
 
@@ -223,13 +273,11 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       return res.status(400).json({ error: (data && data.message) || 'Erreur lors de la création du paiement' });
     }
 
-    // On enregistre le paiement en attente pour pouvoir le confirmer par
-    // polling au retour du client (tant qu'il n'y a pas de webhook).
     await supabaseAdmin.from('payments').insert({
       user_id: session.userId,
       checkout_id: data.data.id,
-      kind: metadata.kind,
-      amount,
+      kind: order.metadata.kind,
+      amount: order.amount,
       metadata,
       status: 'pending',
     });
